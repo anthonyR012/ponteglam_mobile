@@ -6,7 +6,7 @@ import 'package:ponte_glam/shared/widgets/modern_form_elements.dart';
 import 'package:ponte_glam/config/theme/theme.dart';
 import 'package:ponte_glam/src/client/company/domain/model/company_form_model.dart';
 import 'package:ponte_glam/src/client/company/ui/cubit/company_creation_cubit.dart';
-import 'package:ponte_glam/src/supplier/company/ui/widgets/nequi_payment_method_widget.dart';
+// import 'package:ponte_glam/src/supplier/company/ui/widgets/nequi_payment_method_widget.dart';
 
 class StepCompanyInfo extends StatefulWidget {
   final CompanyFormModel form;
@@ -118,11 +118,12 @@ class _StepCompanyInfoState extends State<StepCompanyInfo> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 15),
-                NequiPaymentMethodWidget(
-                  isCreating: true,
-                  creationController: _nequiController,
-                ),
+                // Nequi deshabilitado temporalmente para esta versión.
+                // const SizedBox(height: 15),
+                // NequiPaymentMethodWidget(
+                //   isCreating: true,
+                //   creationController: _nequiController,
+                // ),
               ],
             ),
             const SizedBox(height: 20),

@@ -10,8 +10,8 @@ import 'package:ponte_glam/src/supplier/company/ui/cubit/company_cubit.dart';
 import 'package:ponte_glam/src/supplier/company/ui/cubit/company_state.dart';
 import 'package:ponte_glam/shared/widgets/ponte_alert_dialog.dart';
 import 'package:ponte_glam/src/client/home/ui/home_page.dart';
-import 'package:ponte_glam/shared/model/company_model.dart';
-import 'package:ponte_glam/src/supplier/company/ui/widgets/nequi_payment_method_widget.dart';
+// import 'package:ponte_glam/shared/model/company_model.dart';
+// import 'package:ponte_glam/src/supplier/company/ui/widgets/nequi_payment_method_widget.dart';
 
 class EditCompanyPage extends StatelessWidget {
   const EditCompanyPage({
@@ -82,7 +82,8 @@ class _EditCompanyViewState extends State<_EditCompanyView> {
   File? _newProfileImage;
   int _descLength = 0;
   bool _isDeleting = false;
-  late CompanyModel _company;
+  // Nequi deshabilitado temporalmente para esta versión.
+  // late CompanyModel _company;
 
   @override
   void initState() {
@@ -91,13 +92,13 @@ class _EditCompanyViewState extends State<_EditCompanyView> {
     _descController =
         TextEditingController(text: widget.initialDescription ?? '');
     _descLength = _descController.text.length;
-    _company = CompanyModel(
-      id: widget.companyId,
-      name: widget.initialName,
-      description: widget.initialDescription ?? '',
-      imageUrl: widget.imageUrl,
-      nequiNumber: widget.initialNequiNumber,
-    );
+    // _company = CompanyModel(
+    //   id: widget.companyId,
+    //   name: widget.initialName,
+    //   description: widget.initialDescription ?? '',
+    //   imageUrl: widget.imageUrl,
+    //   nequiNumber: widget.initialNequiNumber,
+    // );
   }
 
   @override
@@ -252,15 +253,16 @@ class _EditCompanyViewState extends State<_EditCompanyView> {
                             _buildImagePicker(ctx),
                           ],
                         ),
-                        const SizedBox(height: 20),
-                        NequiPaymentMethodWidget(
-                          company: _company,
-                          onUpdateSuccess: (updatedCompany) {
-                            setState(() {
-                              _company = updatedCompany;
-                            });
-                          },
-                        ),
+                        // Nequi deshabilitado temporalmente para esta versión.
+                        // const SizedBox(height: 20),
+                        // NequiPaymentMethodWidget(
+                        //   company: _company,
+                        //   onUpdateSuccess: (updatedCompany) {
+                        //     setState(() {
+                        //       _company = updatedCompany;
+                        //     });
+                        //   },
+                        // ),
                         const SizedBox(height: 30),
                         ButtonMain(
                           width: double.infinity,

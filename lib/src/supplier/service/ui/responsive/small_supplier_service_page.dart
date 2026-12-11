@@ -72,7 +72,7 @@ class _SmallSupplierServicePageState extends State<SmallSupplierServicePage>
             if (state.status == ConfirmCashStatus.success) {
               PonteSnackBar.show(
                 context,
-                message: "Pago confirmado. La cita está ahora activa.",
+                message: "Cita confirmada. Ahora está activa.",
                 type: TypeAlert.success,
               );
               context.read<ConfirmCashPaymentCubit>().reset();
@@ -682,7 +682,7 @@ class _AppointmentCard extends StatelessWidget {
               )
             : const Icon(Icons.check_circle_outline, color: Colors.white),
         label: Text(
-          isConfirming ? "Procesando..." : "Confirmar pago en efectivo",
+          isConfirming ? "Procesando..." : "Confirmar cita",
           style: const TextStyle(
               color: Colors.white,
               fontFamily: fontFamilyMontserrat,
