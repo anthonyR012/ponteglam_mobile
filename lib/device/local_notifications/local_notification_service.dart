@@ -98,7 +98,9 @@ class LocalNotificationService {
 
     if (action == null) return;
 
-    if ((action == 'history' || action == 'supplier_appointments') &&
+    if ((action == 'history' ||
+            action == 'supplier_appointments' ||
+            action == 'confirm_cash') &&
         appointmentIdStr != null) {
       final appointmentId = int.tryParse(appointmentIdStr);
       if (appointmentId == null) return;

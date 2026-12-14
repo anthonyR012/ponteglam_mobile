@@ -18,18 +18,27 @@ class AppointmentCubit extends Cubit<AppointmentState> {
   final DoCancelAppointment doCancelAppointment;
   final DoRateService doRateService;
 
-  Future<void> loadAppointments({String? filter}) async {
-    emit(state.copyWith(
-      status: AppointmentStatus.loading,
-      activeFilter: filter,
-      errorMessage: null,
-    ));
+  Future<void> loadAppointments({String? filter, bool silent = false}) async {
+    final showLoading =
+        !silent || state.appointments.isEmpty || filter != state.activeFilter;
+    if (showLoading) {
+      emit(state.copyWith(
+        status: AppointmentStatus.loading,
+        activeFilter: filter,
+        errorMessage: null,
+      ));
+    }
     final result = await doListAppointments(filter: filter);
+    if (isClosed || (filter != null && filter != state.activeFilter)) return;
     result.fold(
-      (failure) => emit(state.copyWith(
-        status: AppointmentStatus.failure,
-        errorMessage: failure.message,
-      )),
+      (failure) {
+        if (showLoading) {
+          emit(state.copyWith(
+            status: AppointmentStatus.failure,
+            errorMessage: failure.message,
+          ));
+        }
+      },
       (appointments) => emit(state.copyWith(
         status: AppointmentStatus.success,
         appointments: appointments,

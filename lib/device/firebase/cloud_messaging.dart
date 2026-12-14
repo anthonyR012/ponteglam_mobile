@@ -78,7 +78,8 @@ class FirebaseCloudMessaging implements FirebaseApiMessaging {
           'autoOpenRating': promptRating,
         },
       );
-    } else if (action == 'supplier_appointments' && appointmentIdStr != null) {
+    } else if ((action == 'supplier_appointments' || action == 'confirm_cash') &&
+        appointmentIdStr != null) {
       final appointmentId = int.tryParse(appointmentIdStr);
       if (appointmentId == null) return;
 

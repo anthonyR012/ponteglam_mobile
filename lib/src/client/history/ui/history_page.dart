@@ -24,7 +24,7 @@ class AppointmentHistory extends StatefulWidget {
 }
 
 class _AppointmentHistoryState extends State<AppointmentHistory>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   DateTime now = AppDateUtils.now();
   late TabController _tabController;
   late AppointmentCubit _cubit;
@@ -39,6 +39,7 @@ class _AppointmentHistoryState extends State<AppointmentHistory>
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _tabController = TabController(length: 3, vsync: this);
     _cubit = getIt<AppointmentCubit>();
     _cubit.loadAppointments(filter: 'upcoming');
@@ -51,9 +52,18 @@ class _AppointmentHistoryState extends State<AppointmentHistory>
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _tabController.dispose();
     super.dispose();
   }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _refresh();
+  }
+
+  Future<void> _refresh() => _cubit.loadAppointments(
+      filter: _filters[_tabController.index], silent: true);
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +84,7 @@ class _AppointmentHistoryState extends State<AppointmentHistory>
         body: BlocListener<AppointmentCubit, AppointmentState>(
           listener: (context, state) {
             if (state.actionStatus == AppointmentActionStatus.success) {
-              _cubit.loadAppointments(filter: _filters[_tabController.index]);
+              _refresh();
             }
           },
           child: Column(
@@ -124,41 +134,47 @@ class _AppointmentHistoryState extends State<AppointmentHistory>
                       );
                     }
                     if (state.appointments.isEmpty) {
-                      return const Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
+                      return RefreshIndicator(
+                        onRefresh: _refresh,
+                        child: ListView(
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          children: const [
+                            SizedBox(height: 120),
                             Icon(Icons.calendar_today,
                                 size: 48, color: grayTextColorTheme),
                             SizedBox(height: 12),
                             Text(
                               'No hay citas en esta categoría',
+                              textAlign: TextAlign.center,
                               style: TextStyle(color: grayTextColorTheme),
                             ),
                           ],
                         ),
                       );
                     }
-                    return ListView.builder(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: state.appointments.length,
-                      itemBuilder: (context, index) {
-                        final appointment = state.appointments[index];
-                        return _AppointmentListCard(
-                          appointment: appointment,
-                          onTap: () async {
-                            await Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (_) => AppointmentDetailPage(
-                                  appointmentId: appointment.id,
+                    return RefreshIndicator(
+                      onRefresh: _refresh,
+                      child: ListView.builder(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.all(16),
+                        itemCount: state.appointments.length,
+                        itemBuilder: (context, index) {
+                          final appointment = state.appointments[index];
+                          return _AppointmentListCard(
+                            appointment: appointment,
+                            onTap: () async {
+                              await Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => AppointmentDetailPage(
+                                    appointmentId: appointment.id,
+                                  ),
                                 ),
-                              ),
-                            );
-                            _cubit.loadAppointments(
-                                filter: _filters[_tabController.index]);
-                          },
-                        );
-                      },
+                              );
+                              _refresh();
+                            },
+                          );
+                        },
+                      ),
                     );
                   },
                 ),

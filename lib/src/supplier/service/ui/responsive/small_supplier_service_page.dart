@@ -72,7 +72,9 @@ class _SmallSupplierServicePageState extends State<SmallSupplierServicePage>
             if (state.status == ConfirmCashStatus.success) {
               PonteSnackBar.show(
                 context,
-                message: "Cita confirmada. Ahora está activa.",
+                message: state.cashOnlyRegistered
+                    ? "Pago en efectivo registrado."
+                    : "Cita confirmada. Ahora está activa.",
                 type: TypeAlert.success,
               );
               context.read<ConfirmCashPaymentCubit>().reset();
@@ -572,6 +574,7 @@ class _AppointmentCard extends StatelessWidget {
 
     final isCashPending =
         appointment.paymentMethod == 'cash' && appointment.status == 'pending';
+    final showCashAction = isCashPending || appointment.canConfirmCash;
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -598,7 +601,7 @@ class _AppointmentCard extends StatelessWidget {
               const SizedBox(height: 6),
               _buildTimeRow(appointmentService!.startTime!),
             ],
-            if (isCashPending) ...[
+            if (showCashAction) ...[
               const SizedBox(height: 12),
               _buildConfirmButton(),
             ],
@@ -682,7 +685,11 @@ class _AppointmentCard extends StatelessWidget {
               )
             : const Icon(Icons.check_circle_outline, color: Colors.white),
         label: Text(
-          isConfirming ? "Procesando..." : "Confirmar cita",
+          isConfirming
+              ? "Procesando..."
+              : (appointment.status == 'pending'
+                  ? "Confirmar cita"
+                  : "Confirmar pago recibido"),
           style: const TextStyle(
               color: Colors.white,
               fontFamily: fontFamilyMontserrat,

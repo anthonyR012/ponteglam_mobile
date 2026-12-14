@@ -7,23 +7,27 @@ class ConfirmCashPaymentState {
   final ConfirmCashStatus status;
   final String? errorMessage;
   final int? confirmedAppointmentId;
+  final bool cashOnlyRegistered;
 
   const ConfirmCashPaymentState({
     this.status = ConfirmCashStatus.initial,
     this.errorMessage,
     this.confirmedAppointmentId,
+    this.cashOnlyRegistered = false,
   });
 
   ConfirmCashPaymentState copyWith({
     ConfirmCashStatus? status,
     String? errorMessage,
     int? confirmedAppointmentId,
+    bool? cashOnlyRegistered,
   }) {
     return ConfirmCashPaymentState(
       status: status ?? this.status,
       errorMessage: errorMessage ?? this.errorMessage,
       confirmedAppointmentId:
           confirmedAppointmentId ?? this.confirmedAppointmentId,
+      cashOnlyRegistered: cashOnlyRegistered ?? this.cashOnlyRegistered,
     );
   }
 }
@@ -48,6 +52,7 @@ class ConfirmCashPaymentCubit extends Cubit<ConfirmCashPaymentState> {
       (appointment) => emit(state.copyWith(
         status: ConfirmCashStatus.success,
         confirmedAppointmentId: appointment.id,
+        cashOnlyRegistered: appointment.cashReceived,
       )),
     );
   }
