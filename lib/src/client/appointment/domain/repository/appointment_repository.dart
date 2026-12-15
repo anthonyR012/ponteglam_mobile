@@ -24,6 +24,7 @@ abstract class AppointmentRepository {
     required String authToken,
     required int appointmentId,
     String? reason,
+    bool asSupplier = false,
   });
 
   Future<Either<Failure, List<AvailableDateModel>>> listRescheduleSlots({

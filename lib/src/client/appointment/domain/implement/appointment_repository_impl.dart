@@ -63,10 +63,14 @@ class AppointmentRepositoryImpl extends AppointmentRepository {
     required String authToken,
     required int appointmentId,
     String? reason,
+    bool asSupplier = false,
   }) async {
     try {
       await _datasource.cancelAppointment(
-          authToken: authToken, appointmentId: appointmentId, reason: reason);
+          authToken: authToken,
+          appointmentId: appointmentId,
+          reason: reason,
+          asSupplier: asSupplier);
       return const Right(null);
     } on Failure catch (e) {
       return Left(e);

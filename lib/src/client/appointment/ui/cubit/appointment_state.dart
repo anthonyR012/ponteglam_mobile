@@ -12,6 +12,7 @@ class AppointmentState extends Equatable {
   final AppointmentModel? selectedAppointment;
   final String? errorMessage;
   final String? actionErrorMessage;
+  final String? actionSuccessMessage;
   final String? activeFilter;
 
   const AppointmentState({
@@ -21,6 +22,7 @@ class AppointmentState extends Equatable {
     this.selectedAppointment,
     this.errorMessage,
     this.actionErrorMessage,
+    this.actionSuccessMessage,
     this.activeFilter,
   });
 
@@ -31,6 +33,8 @@ class AppointmentState extends Equatable {
     AppointmentModel? selectedAppointment,
     String? errorMessage,
     String? actionErrorMessage,
+    String? actionSuccessMessage,
+    bool clearActionSuccessMessage = false,
     String? activeFilter,
   }) {
     return AppointmentState(
@@ -40,6 +44,9 @@ class AppointmentState extends Equatable {
       selectedAppointment: selectedAppointment ?? this.selectedAppointment,
       errorMessage: errorMessage ?? this.errorMessage,
       actionErrorMessage: actionErrorMessage ?? this.actionErrorMessage,
+      actionSuccessMessage: clearActionSuccessMessage
+          ? null
+          : (actionSuccessMessage ?? this.actionSuccessMessage),
       activeFilter: activeFilter ?? this.activeFilter,
     );
   }
@@ -52,6 +59,7 @@ class AppointmentState extends Equatable {
         selectedAppointment,
         errorMessage,
         actionErrorMessage,
+        actionSuccessMessage,
         activeFilter,
       ];
 }

@@ -143,11 +143,14 @@ class AppointmentApiDatasourceImplement extends AppointmentApiDatasource {
     required String authToken,
     required int appointmentId,
     String? reason,
+    bool asSupplier = false,
   }) async {
     throwIfError(
         _network.status == ConnectivityResult.none, _failureManage.connectivity);
 
-    final String url = '${_endPoints.cancelAppointmentUrl}$appointmentId/';
+    final String url = asSupplier
+        ? '${_endPoints.supplierCancelAppointmentUrl}$appointmentId/'
+        : '${_endPoints.cancelAppointmentUrl}$appointmentId/';
     final Map<String, dynamic> body = {};
     if (reason != null && reason.isNotEmpty) body['cancellation_reason'] = reason;
 

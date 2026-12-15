@@ -184,6 +184,11 @@ class _AppointmentDetailPageState extends State<AppointmentDetailPage> {
                     label: 'Total',
                     value: CurrencyUtils.formatCOP(appointment.price)),
                 AddonDetailSection(addons: appointment.addons),
+                if (appointment.cancelledBy == 'supplier')
+                  const _InfoRow(
+                      icon: Icons.storefront_outlined,
+                      label: 'Cancelada por',
+                      value: 'El establecimiento (sin costo para ti)'),
                 if (appointment.cancellationReason != null)
                   _InfoRow(
                       icon: Icons.info_outline,

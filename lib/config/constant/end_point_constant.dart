@@ -128,6 +128,8 @@ class EndPoints {
       "$baseUrl/services/api/appointment-detail/";
   String get cancelAppointmentUrl =>
       "$baseUrl/services/api/cancel-appointment/";
+  String get supplierCancelAppointmentUrl =>
+      "$baseUrl/services/api/supplier-cancel-appointment/";
   String get rescheduleAppointmentUrl =>
       "$baseUrl/services/api/reschedule-appointment/";
   String get listRescheduleSlotsUrl =>

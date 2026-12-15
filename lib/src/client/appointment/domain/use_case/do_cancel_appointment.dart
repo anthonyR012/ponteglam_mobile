@@ -10,10 +10,15 @@ class DoCancelAppointment {
   DoCancelAppointment({required this.repository});
 
   Future<Either<Failure, void>> call(
-      {required int appointmentId, String? reason}) async {
+      {required int appointmentId,
+      String? reason,
+      bool asSupplier = false}) async {
     final IStorage storage = getIt<IStorage>();
     final String authToken = await storage.read(key: keyAuthToken) ?? '';
     return repository.cancelAppointment(
-        authToken: authToken, appointmentId: appointmentId, reason: reason);
+        authToken: authToken,
+        appointmentId: appointmentId,
+        reason: reason,
+        asSupplier: asSupplier);
   }
 }

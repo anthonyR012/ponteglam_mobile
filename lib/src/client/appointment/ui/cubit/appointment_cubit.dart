@@ -64,13 +64,15 @@ class AppointmentCubit extends Cubit<AppointmentState> {
     );
   }
 
-  Future<void> cancelAppointment(int appointmentId, {String? reason}) async {
+  Future<void> cancelAppointment(int appointmentId,
+      {String? reason, bool asSupplier = false}) async {
     emit(state.copyWith(
       actionStatus: AppointmentActionStatus.loading,
       actionErrorMessage: null,
+      clearActionSuccessMessage: true,
     ));
-    final result =
-        await doCancelAppointment(appointmentId: appointmentId, reason: reason);
+    final result = await doCancelAppointment(
+        appointmentId: appointmentId, reason: reason, asSupplier: asSupplier);
     result.fold(
       (failure) => emit(state.copyWith(
         actionStatus: AppointmentActionStatus.failure,
@@ -78,6 +80,9 @@ class AppointmentCubit extends Cubit<AppointmentState> {
       )),
       (_) => emit(state.copyWith(
         actionStatus: AppointmentActionStatus.success,
+        actionSuccessMessage: asSupplier
+            ? 'Cita cancelada. Se avisó al cliente con el motivo.'
+            : null,
       )),
     );
   }
@@ -100,6 +105,9 @@ class AppointmentCubit extends Cubit<AppointmentState> {
   }
 
   void resetActionStatus() {
-    emit(state.copyWith(actionStatus: AppointmentActionStatus.idle));
+    emit(state.copyWith(
+      actionStatus: AppointmentActionStatus.idle,
+      clearActionSuccessMessage: true,
+    ));
   }
 }

@@ -24,6 +24,10 @@ import 'package:ponte_glam/src/client/appointment/data/model/appointment_model.d
 import 'package:ponte_glam/src/client/rate/ui/ratings_page.dart';
 import 'package:ponte_glam/shared/widgets/addon_detail_section.dart';
 
+// Debe coincidir con SUPPLIER_CANCEL_MIN/MAX_REASON del backend (services/models.py).
+const int _minCancelReasonLength = 5;
+const int _maxCancelReasonLength = 500;
+
 class SmallSupplierServicePage extends StatefulWidget {
   const SmallSupplierServicePage({
     super.key,
@@ -337,7 +341,8 @@ class _SmallSupplierServicePageState extends State<SmallSupplierServicePage>
           if (state.actionStatus == AppointmentActionStatus.success) {
             PonteSnackBar.show(
               context,
-              message: 'Operación realizada con éxito',
+              message: state.actionSuccessMessage ??
+                  'Operación realizada con éxito',
               type: TypeAlert.success,
             );
             context.read<SupplierServiceAppointmentsCubit>().loadAppointments(
@@ -454,6 +459,7 @@ class _SmallSupplierServicePageState extends State<SmallSupplierServicePage>
 
   void _showCancelDialog(BuildContext context, AppointmentModel appointment) {
     final TextEditingController reasonController = TextEditingController();
+    final GlobalKey<FormState> formKey = GlobalKey<FormState>();
     final cubit = context.read<AppointmentCubit>();
 
     showDialog(
@@ -461,17 +467,33 @@ class _SmallSupplierServicePageState extends State<SmallSupplierServicePage>
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text('Cancelar cita'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text('¿Estás seguro de que deseas cancelar esta cita?'),
-            const SizedBox(height: 16),
-            ModernTextField(
+        content: Form(
+          key: formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                  'Se cancelará la cita y se le avisará al cliente con el motivo. '
+                  'El cliente no pagará multa.'),
+              const SizedBox(height: 16),
+              ModernTextField(
                 controller: reasonController,
-                label: 'Motivo (opcional)',
-                maxLines: 2),
-          ],
+                label: 'Motivo (obligatorio)',
+                maxLines: 3,
+                validator: (value) {
+                  final text = (value ?? '').trim();
+                  if (text.length < _minCancelReasonLength) {
+                    return 'Escribe al menos $_minCancelReasonLength caracteres.';
+                  }
+                  if (text.length > _maxCancelReasonLength) {
+                    return 'Máximo $_maxCancelReasonLength caracteres.';
+                  }
+                  return null;
+                },
+              ),
+            ],
+          ),
         ),
         actions: [
           TextButton(
@@ -482,10 +504,12 @@ class _SmallSupplierServicePageState extends State<SmallSupplierServicePage>
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: cancelColorTheme),
             onPressed: () {
+              if (!formKey.currentState!.validate()) return;
               Navigator.pop(ctx);
               cubit.cancelAppointment(
                 appointment.id,
                 reason: reasonController.text.trim(),
+                asSupplier: true,
               );
             },
             child: const Text('Sí, cancelar',

@@ -22,6 +22,7 @@ abstract class AppointmentDatasource {
     required String authToken,
     required int appointmentId,
     String? reason,
+    bool asSupplier = false,
   });
 
   Future<List<AvailableDateModel>> listRescheduleSlots({

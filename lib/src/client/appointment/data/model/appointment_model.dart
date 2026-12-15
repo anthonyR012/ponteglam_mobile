@@ -14,6 +14,7 @@ class AppointmentModel {
   final DateTime? confirmationIn;
   final DateTime? rememberIn;
   final String? cancellationReason;
+  final String? cancelledBy;
   final bool refundPending;
   final String? stateDescription;
   final bool canCancel;
@@ -37,6 +38,7 @@ class AppointmentModel {
     this.confirmationIn,
     this.rememberIn,
     this.cancellationReason,
+    this.cancelledBy,
     required this.refundPending,
     this.stateDescription,
     required this.canCancel,
@@ -66,6 +68,7 @@ class AppointmentModel {
             ? AppDateUtils.fromUtc(DateTime.parse(json['remember_in']))
             : null,
         cancellationReason: json['cancellation_reason'],
+        cancelledBy: json['cancelled_by'],
         refundPending: json['refund_pending'] ?? false,
         stateDescription: json['state_description'],
         canCancel: json['can_cancel'] ?? false,
