@@ -1,3 +1,5 @@
+import 'package:ponte_glam/src/shared/roles/domain/use_case/do_get_my_roles.dart';
+import 'package:ponte_glam/config/utils/session_mode_util.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -74,6 +76,8 @@ class SignInPage extends StatelessWidget {
         final UserModel user =
             userModelFromJson(jsonEncode(state.user.toJson()));
         getIt<SettingBloc>().user = user;
+        SessionModeStore.setClient();
+        getIt<DoGetMyRoles>()();
         context.goNamed(HomePage.routeName);
       } else {
         context.pushReplacementNamed(ConfirmationAccountPage.routeName,

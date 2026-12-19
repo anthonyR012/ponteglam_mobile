@@ -4,7 +4,7 @@ import 'package:ponte_glam/src/supplier/worker/data/model/worker_block_model.dar
 
 abstract class WorkerRepository {
   Future<List<StaffMemberModel>> getStaff(int headquarterId);
-  Future<void> onboardWorker({
+  Future<String?> onboardWorker({
     required int headquarterId,
     required bool isAnonymous,
     String? name,

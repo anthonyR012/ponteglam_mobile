@@ -12,11 +12,13 @@ class OverlayController {
       {required BuildContext context,
       required VoidCallback onDismiss,
       required double width,
+      double height = 300,
       required Widget child}) {
     _overlayEntry = OverlayEntry(builder: (context) {
       return BackgroundOverlayWidget(
           buildContext: context,
           onDismiss: onDismiss,
+          heightContainer: height,
           key: _key,
           child: SizedBox(
             width: width,

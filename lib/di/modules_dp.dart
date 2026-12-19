@@ -1,4 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:ponte_glam/src/shared/roles/data/datasource/roles_datasource.dart';
+import 'package:ponte_glam/src/shared/roles/data/implement/roles_api_datasource.dart';
+import 'package:ponte_glam/src/shared/roles/domain/implement/roles_implement.dart';
+import 'package:ponte_glam/src/shared/roles/domain/repository/roles_repository.dart';
+import 'package:ponte_glam/src/shared/roles/domain/use_case/do_get_my_roles.dart';
+import 'package:ponte_glam/src/worker/appointment/data/datasource/my_appointments_datasource.dart';
+import 'package:ponte_glam/src/worker/appointment/data/implement/my_appointments_api_datasource.dart';
+import 'package:ponte_glam/src/worker/appointment/domain/implement/my_appointments_implement.dart';
+import 'package:ponte_glam/src/worker/appointment/domain/repository/my_appointments_repository.dart';
+import 'package:ponte_glam/src/worker/appointment/domain/use_case/do_list_my_appointments.dart';
+import 'package:ponte_glam/src/worker/appointment/ui/cubit/my_appointments_cubit.dart';
+import 'package:ponte_glam/src/worker/invitation/data/datasource/invitations_datasource.dart';
+import 'package:ponte_glam/src/worker/invitation/data/implement/invitations_api_datasource.dart';
+import 'package:ponte_glam/src/worker/invitation/domain/implement/invitations_implement.dart';
+import 'package:ponte_glam/src/worker/invitation/domain/repository/invitations_repository.dart';
+import 'package:ponte_glam/src/worker/invitation/domain/use_case/do_list_invitations.dart';
+import 'package:ponte_glam/src/worker/invitation/domain/use_case/do_respond_invitation.dart';
+import 'package:ponte_glam/src/worker/invitation/ui/cubit/invitations_cubit.dart';
 import 'package:ponte_glam/src/shared/wallet/data/datasource/wallet_datasource.dart';
 import 'package:ponte_glam/src/shared/wallet/data/implement/wallet_api_datasource.dart';
 import 'package:ponte_glam/src/shared/wallet/domain/implement/wallet_repository_impl.dart';
@@ -200,6 +218,9 @@ void homeRegisterModules() {
   injectSupplierHeadquarterDatasource();
   injectSupplierWorkerDatasource();
   injectAddonDatasource();
+  injectRolesDatasource();
+  injectWorkerAppointmentDatasource();
+  injectWorkerInvitationDatasource();
 }
 
 void injectSupplierCompanyDatasource() {
@@ -605,6 +626,49 @@ void injectSupplierWorkerDatasource() {
       () => supplier_worker_api.WorkerApiDatasource(getIt(), getIt()));
   _registerOrUnregister<supplier_worker_domain.WorkerRepository>(
       () => supplier_worker_repo.WorkerRepositoryImplement(getIt(), getIt()));
+}
+
+void injectRolesDatasource() {
+  _registerOrUnregister<RolesDatasource>(
+      () => RolesApiDatasourceImplement(getIt(), getIt(), getIt(), getIt()));
+  _registerOrUnregister<RolesRepository>(
+      () => RolesImplement(getIt<RolesDatasource>()));
+  _registerOrUnregister<DoGetMyRoles>(
+      () => DoGetMyRoles(repository: getIt()));
+}
+
+void injectWorkerAppointmentDatasource() {
+  _registerOrUnregister<MyAppointmentsDatasource>(() =>
+      MyAppointmentsApiDatasourceImplement(
+          getIt(), getIt(), getIt(), getIt()));
+  _registerOrUnregister<MyAppointmentsRepository>(
+      () => MyAppointmentsImplement(getIt<MyAppointmentsDatasource>()));
+  _registerOrUnregister<DoListMyAppointments>(
+      () => DoListMyAppointments(repository: getIt()));
+  _registerOrUnregister<MyAppointmentsCubit>(
+      () => MyAppointmentsCubit(
+            doListMyAppointments: getIt(),
+            doCancelAppointment: getIt(),
+            doConfirmCashAppointment: getIt(),
+          ),
+      isFactory: true);
+}
+
+void injectWorkerInvitationDatasource() {
+  _registerOrUnregister<InvitationsDatasource>(() =>
+      InvitationsApiDatasourceImplement(getIt(), getIt(), getIt(), getIt()));
+  _registerOrUnregister<InvitationsRepository>(
+      () => InvitationsImplement(getIt<InvitationsDatasource>()));
+  _registerOrUnregister<DoListInvitations>(
+      () => DoListInvitations(repository: getIt()));
+  _registerOrUnregister<DoRespondInvitation>(
+      () => DoRespondInvitation(repository: getIt()));
+  _registerOrUnregister<InvitationsCubit>(
+      () => InvitationsCubit(
+            doListInvitations: getIt(),
+            doRespondInvitation: getIt(),
+          ),
+      isFactory: true);
 }
 
 void injectAddonDatasource() {

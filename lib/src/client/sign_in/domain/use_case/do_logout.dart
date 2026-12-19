@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:ponte_glam/config/utils/session_mode_util.dart';
 import 'package:ponte_glam/di/shared_imports.dart';
 
 class DoSignOut {
@@ -39,6 +40,7 @@ class DoSignOut {
     // Step 7: Clear preferences and reset blocs
     params.prefs.remove(keyLogin);
     params.prefs.remove(keyCompanyDraft);
+    await SessionModeStore.clear();
     params.settingBloc.add(const DoResetSettingEvent());
     params.homeBloc.add(const DoResetHomeEvent());
     params.serviceBloc.add(const DoResetServiceEvent());

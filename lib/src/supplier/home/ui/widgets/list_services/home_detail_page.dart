@@ -602,36 +602,42 @@ class _HeadquarterCard extends StatelessWidget {
             // Tags/Actions
             SizedBox(
               height: 32,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                physics: const BouncingScrollPhysics(),
+              child: Row(
                 children: [
-                  _TagAction(
-                    icon: Icons.add_rounded,
-                    label: 'Servicio',
-                    color: primaryColorTheme,
-                    onTap: onCreateService,
+                  Expanded(
+                    child: _TagAction(
+                      icon: Icons.add_rounded,
+                      label: 'Servicio',
+                      color: primaryColorTheme,
+                      onTap: onCreateService,
+                    ),
                   ),
-                  const SizedBox(width: 8),
-                  _TagAction(
-                    icon: Icons.edit_rounded,
-                    label: 'Editar',
-                    color: secondaryColorTheme,
-                    onTap: onEdit,
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: _TagAction(
+                      icon: Icons.edit_rounded,
+                      label: 'Editar',
+                      color: secondaryColorTheme,
+                      onTap: onEdit,
+                    ),
                   ),
-                  const SizedBox(width: 8),
-                  _TagAction(
-                    icon: Icons.info_outline_rounded,
-                    label: 'Info',
-                    color: Colors.blueGrey,
-                    onTap: onViewDetail,
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: _TagAction(
+                      icon: Icons.info_outline_rounded,
+                      label: 'Info',
+                      color: Colors.blueGrey,
+                      onTap: onViewDetail,
+                    ),
                   ),
-                  const SizedBox(width: 8),
-                  _TagAction(
-                    icon: Icons.delete_outline_rounded,
-                    label: 'Eliminar',
-                    color: cancelColorTheme,
-                    onTap: onDelete,
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: _TagAction(
+                      icon: Icons.delete_outline_rounded,
+                      label: 'Eliminar',
+                      color: cancelColorTheme,
+                      onTap: onDelete,
+                    ),
                   ),
                 ],
               ),
@@ -661,26 +667,29 @@ class _TagAction extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
         decoration: BoxDecoration(
           color: color.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: color.withValues(alpha: 0.3), width: 1),
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 14, color: color),
-            const SizedBox(width: 6),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 11,
-                color: color,
-                fontWeight: FontWeight.bold,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 14, color: color),
+              const SizedBox(width: 4),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 11,
+                  color: color,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ponte_glam/config/constant/assets_constant.dart';
 import 'package:ponte_glam/config/theme/theme.dart';
+import 'package:ponte_glam/config/utils/session_mode_util.dart';
 import 'package:ponte_glam/config/utils/overlay_util.dart';
 import 'package:ponte_glam/di/shared_imports.dart';
 import 'package:ponte_glam/shared/model/headquarter_model.dart';
@@ -10,6 +11,9 @@ import 'package:ponte_glam/src/supplier/home/ui/home_supplier_page.dart';
 import 'package:ponte_glam/src/client/home/ui/home_page.dart';
 import 'package:ponte_glam/shared/model/service_model.dart';
 import 'package:ponte_glam/shared/widgets/modern_form_elements.dart';
+import 'package:ponte_glam/src/shared/roles/data/model/user_roles_model.dart';
+import 'package:ponte_glam/src/shared/roles/domain/use_case/do_get_my_roles.dart';
+import 'package:ponte_glam/src/worker/home/ui/home_worker_page.dart';
 
 class PlaceSelectorMenu extends StatefulWidget {
   const PlaceSelectorMenu({
@@ -29,17 +33,31 @@ class PlaceSelectorMenu extends StatefulWidget {
 
 class _PlaceSelectorMenuState extends State<PlaceSelectorMenu> {
   List<HeadquarterModel> _places = [];
-  final ScrollController _scrollController = ScrollController();
   int? _idSelected;
   bool _isLoading = false;
+  late UserMode _mode;
+  int? _workerPlaceId;
+  List<WorkerProfileModel> _workerProfiles = [];
 
   @override
   void initState() {
-    _idSelected = getIt<SharedPreferences>().getInt(keyPlace);
+    _mode = SessionModeStore.mode;
+    _idSelected =
+        _mode == UserMode.owner ? SessionModeStore.ownerPlaceId : null;
+    _workerPlaceId = SessionModeStore.workerPlaceId;
+    _workerProfiles = getIt<SettingBloc>().roles.workerProfiles;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _fetchMyHeadquarters();
+      _refreshRoles();
     });
     super.initState();
+  }
+
+  Future<void> _refreshRoles() async {
+    final result = await getIt<DoGetMyRoles>()();
+    result.fold((_) {}, (roles) {
+      if (mounted) setState(() => _workerProfiles = roles.workerProfiles);
+    });
   }
 
   Future<void> _fetchMyHeadquarters() async {
@@ -67,7 +85,6 @@ class _PlaceSelectorMenuState extends State<PlaceSelectorMenu> {
             _isLoading = false;
           });
         }
-        _scrollToSelectedPlace();
       },
     );
   }
@@ -89,60 +106,74 @@ class _PlaceSelectorMenuState extends State<PlaceSelectorMenu> {
     return seen.values.toList();
   }
 
-  void _scrollToSelectedPlace() {
-    if (_idSelected == null) return;
-    final selectedIndex =
-        _places.indexWhere((place) => place.id == _idSelected);
-    if (selectedIndex < 0) return;
-
-    const itemWidth = 100.0;
-    const itemPadding = 16.0;
-    final offset = (selectedIndex + 1) * (itemWidth + itemPadding);
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scrollController.hasClients) {
-        _scrollController.animateTo(
-          offset,
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.easeInOut,
-        );
-      }
-    });
+  Future<void> _onClientSelected() async {
+    await SessionModeStore.setClient();
+    widget.overlayController.hide();
+    if (mounted) context.pushReplacementNamed(HomePage.routeName);
   }
 
-  Future<void> _onPlaceSelected(int? id) async {
-    if (mounted) setState(() => _idSelected = id);
+  Future<void> _onOwnerSelected(int id) async {
+    await SessionModeStore.setOwner(id);
+    widget.overlayController.hide();
+    if (!mounted) return;
+    final headquarterModel = _places.firstWhere(
+      (element) => element.id == id,
+      orElse: () => HeadquarterModel.empty(),
+    );
+    context.pushReplacementNamed(HomePageSupplier.routeName,
+        extra: headquarterModel);
+  }
 
-    if (id == null) {
-      await getIt<SharedPreferences>().remove(keyPlace);
-      widget.overlayController.hide();
-      if (mounted) {
-        context.pushReplacementNamed(HomePage.routeName);
-      }
-    } else {
-      await getIt<SharedPreferences>().setInt(keyPlace, id);
-      widget.overlayController.hide();
-      if (mounted) {
-        final headquarterModel = _places.firstWhere(
-          (element) => element.id == id,
-          orElse: () => HeadquarterModel.empty(),
-        );
-        context.pushReplacementNamed(HomePageSupplier.routeName,
-            extra: headquarterModel);
-      }
+  Future<void> _onWorkerSelected(WorkerProfileModel profile) async {
+    await SessionModeStore.setWorker(profile.headquarterId);
+    widget.overlayController.hide();
+    if (mounted) {
+      context.pushReplacementNamed(HomePageWorker.routeName,
+          extra: profile.toJson());
     }
+  }
+
+  Widget _buildSection(String title, List<Widget> items) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 6, top: 4),
+          child: Text(
+            title,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              color: grayTextColorTheme,
+              fontFamily: fontFamilyMontserrat,
+            ),
+          ),
+        ),
+        SizedBox(
+          height: 125,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            physics: const BouncingScrollPhysics(),
+            children: items,
+          ),
+        ),
+      ],
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = widget.appLocalization;
+    final groupedPlaces = _groupedPlaces();
+
     return ModernFormCard(
       padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+      mainAxisSize: MainAxisSize.min,
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            ModernSectionHeader(
-                title: widget.appLocalization.sentenceChoosePlace),
+            ModernSectionHeader(title: l10n.sentenceSwitchRole),
             IconButton(
               onPressed: () => widget.overlayController.hide(),
               icon: const Icon(Icons.close_rounded, color: secondaryColorTheme),
@@ -151,34 +182,61 @@ class _PlaceSelectorMenuState extends State<PlaceSelectorMenu> {
             ),
           ],
         ),
-        const SizedBox(height: 16),
-        SizedBox(
-          height: 125,
+        const SizedBox(height: 8),
+        Flexible(
           child: _isLoading
-              ? const Center(
-                  child: CircularProgressIndicator(color: primaryColorTheme))
-              : ListView(
-                  controller: _scrollController,
-                  scrollDirection: Axis.horizontal,
-                  physics: const BouncingScrollPhysics(),
-                  children: [
-                    _PlaceItem(
-                      title: widget.user.fullName ?? '',
-                      image: widget.user.picture,
-                      isSelected: _idSelected == null,
-                      isPersonal: true,
-                      onTap: () => _onPlaceSelected(null),
-                    ),
-                    ..._groupedPlaces().map((place) => _PlaceItem(
-                          title: place.companyInfo?.name ?? '',
-                          image: place.companyInfo?.imageUrl,
-                          isSelected: _places
-                              .where((p) => p.companyId == place.companyId)
-                              .any((p) => p.id == _idSelected),
-                          isCompany: true,
-                          onTap: () => _onPlaceSelected(place.id),
-                        )),
-                  ],
+              ? const SizedBox(
+                  height: 125,
+                  child: Center(
+                      child:
+                          CircularProgressIndicator(color: primaryColorTheme)))
+              : SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildSection(l10n.placeSectionClient, [
+                        _PlaceItem(
+                          title: widget.user.fullName ?? '',
+                          image: widget.user.picture,
+                          isSelected: _mode == UserMode.client,
+                          isPersonal: true,
+                          onTap: _onClientSelected,
+                        ),
+                      ]),
+                      if (groupedPlaces.isNotEmpty)
+                        _buildSection(
+                          l10n.placeSectionOwner,
+                          groupedPlaces
+                              .map((place) => _PlaceItem(
+                                    title: place.companyInfo?.name ?? '',
+                                    image: place.companyInfo?.imageUrl,
+                                    isSelected: _mode == UserMode.owner &&
+                                        _places
+                                            .where((p) =>
+                                                p.companyId == place.companyId)
+                                            .any((p) => p.id == _idSelected),
+                                    isCompany: true,
+                                    onTap: () => _onOwnerSelected(place.id),
+                                  ))
+                              .toList(),
+                        ),
+                      if (_workerProfiles.isNotEmpty)
+                        _buildSection(
+                          l10n.placeSectionWorker,
+                          _workerProfiles
+                              .map((profile) => _PlaceItem(
+                                    title:
+                                        '${profile.companyName} · ${profile.headquarterName}',
+                                    icon: Icons.content_cut_rounded,
+                                    isSelected: _mode == UserMode.worker &&
+                                        _workerPlaceId ==
+                                            profile.headquarterId,
+                                    onTap: () => _onWorkerSelected(profile),
+                                  ))
+                              .toList(),
+                        ),
+                    ],
+                  ),
                 ),
         ),
       ],
@@ -190,6 +248,7 @@ class _PlaceItem extends StatelessWidget {
   const _PlaceItem({
     required this.title,
     this.image,
+    this.icon,
     this.isSelected = false,
     this.isCompany = false,
     this.isPersonal = false,
@@ -198,6 +257,7 @@ class _PlaceItem extends StatelessWidget {
 
   final String title;
   final String? image;
+  final IconData? icon;
   final bool isSelected;
   final bool isCompany;
   final bool isPersonal;
@@ -229,12 +289,19 @@ class _PlaceItem extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  CircleImageProfile(
-                    size: 60,
-                    showSubIcon: false,
-                    typeSourceImage: TypeSourceImage.network,
-                    imageMain: image,
-                  ),
+                  icon != null
+                      ? CircleAvatar(
+                          radius: 30,
+                          backgroundColor:
+                              secondaryColorTheme.withValues(alpha: 0.12),
+                          child: Icon(icon, color: secondaryColorTheme),
+                        )
+                      : CircleImageProfile(
+                          size: 60,
+                          showSubIcon: false,
+                          typeSourceImage: TypeSourceImage.network,
+                          imageMain: image,
+                        ),
                   const SizedBox(height: 8),
                   Text(
                     title,

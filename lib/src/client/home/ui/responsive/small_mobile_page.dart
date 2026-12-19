@@ -13,6 +13,7 @@ import 'package:ponte_glam/src/client/notification/ui/notification_page.dart';
 import 'package:ponte_glam/src/client/profile/ui/profile_page.dart';
 import 'package:ponte_glam/src/shared/wallet/ui/page/wallet_page.dart';
 import 'package:ponte_glam/src/client/company/ui/company_creation_page.dart';
+import 'package:ponte_glam/src/worker/invitation/ui/worker_invitations_page.dart';
 
 class SmallMobileHomePage extends StatefulWidget {
   const SmallMobileHomePage(
@@ -126,6 +127,14 @@ class _SmallMobileHomePageState extends State<SmallMobileHomePage> {
               description: appLocalization.titleCalendar,
               icon: iconCalendar,
               goto: AppointmentHistory.routeName,
+            ),
+            ButtonNavModel(
+              description: appLocalization.titleWorkerInvitations,
+              iconData: Icons.mail_outline,
+              onTapButton: () {
+                controllerMenu.close();
+                context.pushNamed(WorkerInvitationsPage.routeName);
+              },
             ),
             ButtonNavModel(isLine: true),
           ],

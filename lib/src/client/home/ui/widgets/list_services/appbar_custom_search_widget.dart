@@ -194,14 +194,12 @@ class _AnimatedAppBarCustomSearchState extends State<AnimatedAppBarCustomSearch>
               ),
             ),
           ),
-          const Spacer(),
-          Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              futureAddress,
-            ],
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: futureAddress,
+            ),
           ),
-          const Spacer(),
           Opacity(
             opacity: widget.pathRigthIcon.isNotEmpty ? 1 : 0,
             child: Container(

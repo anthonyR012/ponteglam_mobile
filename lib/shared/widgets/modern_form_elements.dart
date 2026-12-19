@@ -23,7 +23,13 @@ class ModernSectionHeader extends StatelessWidget {
 class ModernFormCard extends StatelessWidget {
   final List<Widget> children;
   final EdgeInsetsGeometry padding;
-  const ModernFormCard({super.key, required this.children, this.padding = const EdgeInsets.all(16.0)});
+  final MainAxisSize mainAxisSize;
+  const ModernFormCard({
+    super.key,
+    required this.children,
+    this.padding = const EdgeInsets.all(16.0),
+    this.mainAxisSize = MainAxisSize.max,
+  });
   
   @override
   Widget build(BuildContext context) {
@@ -41,6 +47,7 @@ class ModernFormCard extends StatelessWidget {
       ),
       padding: padding,
       child: Column(
+        mainAxisSize: mainAxisSize,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: children,
       ),

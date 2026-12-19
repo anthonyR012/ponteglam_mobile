@@ -20,7 +20,7 @@ class WorkerRepositoryImplement implements WorkerRepository {
   }
 
   @override
-  Future<void> onboardWorker({
+  Future<String?> onboardWorker({
     required int headquarterId,
     required bool isAnonymous,
     String? name,

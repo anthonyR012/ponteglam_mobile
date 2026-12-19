@@ -44,11 +44,39 @@ Reglas:
   `gender_service`…). Renombrar un código es un cambio incompatible.
 - Ids: enteros. En payloads FCM viajan como string.
 
+## Rol Estilista (trabajador con usuario)
+
+No existe un campo de rol: el backend lo deriva. `GET /users/api/me/` agrega (sin romper lo anterior)
+`is_owner`, `owned_headquarters` `[{id, name, company_id, company_name}]` y
+`worker_profiles` `[{worker_id, headquarter_id, headquarter_name, company_id, company_name}]`
+(solo sedes no borradas). El app lo guarda en `SettingBloc.roles` y en `keyUserRoles`; el modo activo vive
+en `keyMode` (`client|owner|worker`) con `keyPlace` (sede del dueño) o `keyWorkerPlace` (sede del estilista).
+
+- `GET /workers/api/my-appointments/?status=upcoming|past&headquarter_id=` → `{"success": [...]}`, **sin paginar**.
+  Solo citas con `worker.user == request.user`; sin perfil de trabajador responde `200` con `[]`.
+  `upcoming`: pending/active que no han terminado, la más próxima primero. `past`: completed/cancelled, la más reciente
+  primero, máximo 100. Campos: `id`, `appointment_id`, `service_id`, `service_name`, `start_time`, `end_time`, `status`,
+  `status_description`, `payment_method`, `cash_payment_registered`, `can_confirm_cash`, `can_cancel`, `client_name`,
+  `addons`, `is_home_service`, `home_address`, `cancelled_by`, `cancelled_by_name`, `cancellation_reason`.
+  `status` inválido o `headquarter_id` no numérico → `400`.
+- El estilista actúa sobre sus citas con `PATCH /services/api/supplier-cancel-appointment/{appointment_id}/` (motivo
+  obligatorio) y `PATCH /services/api/confirm-cash-appointment/{appointment_id}/`. Reagendar sigue siendo solo del dueño.
+- Invitaciones: `GET /workers/api/my-invitations/` → `{"success": [...]}`;
+  `POST /workers/api/my-invitations/{id}/respond/` con `{"response": "accept"|"reject"}` → `{"message": ...}`
+  (no usa el sobre `success`); `404` si no existe, ya fue respondida o no es del usuario; `400` si `response` es inválido.
+- `POST /workers/api/manage-staff/onboard/` (invitar): busca al usuario por correo (sin distinguir mayúsculas) o por teléfono exacto.
+  Responde `201` con `{"message", "invitation_id", "user_found"}`. Si no hay cuenta pero se dio un correo, la invitación queda
+  guardada (`user_found: false`) y se vincula sola cuando esa persona **verifica** ese correo (verificación normal o Google);
+  entonces recibe la notificación in-app `worker_invitations`. Solo con teléfono y sin cuenta → `400` (el teléfono no se verifica,
+  por eso no se usa para vincular después). El app solo envía `email`; `phone` queda aceptado por compatibilidad con APKs viejos.
+- `GET /workers/api/appointments/scheduled/` solo devuelve citas del trabajador autenticado o de sedes de sus empresas.
+- `create-worker` exige `user` y `head_quarter` y que la sede sea del usuario; `list-workers` es solo lectura.
+
 ## Notificaciones push
 
 `data = {"action" | "go_to": <destino>, "appointment_id": "<id>", "prompt_rating"?: "true"}`.
 Destinos que el app maneja: `history`, `client_appointments`, `appointment_detail`,
-`supplier_appointments`. Agregar uno nuevo requiere cambios en el app
+`supplier_appointments` (abre la home del estilista si el usuario trabaja como tal), `worker_invitations`. Agregar uno nuevo requiere cambios en el app
 (`notification_handler.dart`, `cloud_messaging.dart`, `local_notification_service.dart`).
 
 ## Checklist de cambio que cruza la frontera

@@ -33,7 +33,7 @@ class WorkerManagementCubit extends Cubit<WorkerManagementState> {
   Future<void> onboardWorker({required bool isAnonymous, String? name, String? email, String? phone}) async {
     emit(state.copyWith(isActionLoading: true));
     try {
-      await _repository.onboardWorker(
+      final message = await _repository.onboardWorker(
         headquarterId: headquarterId,
         isAnonymous: isAnonymous,
         name: name,
@@ -41,6 +41,9 @@ class WorkerManagementCubit extends Cubit<WorkerManagementState> {
         phone: phone,
       );
       await loadStaff();
+      if (message != null) {
+        emit(state.copyWith(successMessage: message));
+      }
     } catch (e) {
       emit(state.copyWith(errorMessage: e.toString()));
     } finally {

@@ -5,6 +5,7 @@ import 'package:ponte_glam/shared/model/amenity_model.dart';
 import 'package:ponte_glam/shared/model/category_model.dart';
 import 'package:ponte_glam/shared/model/type_model.dart';
 import 'package:ponte_glam/shared/model/user_model.dart';
+import 'package:ponte_glam/src/shared/roles/data/model/user_roles_model.dart';
 part 'setting_event.dart';
 part 'setting_state.dart';
 
@@ -17,6 +18,7 @@ class SettingBloc extends Bloc<SettingEvent, SettingState> {
  
   CategoryModel? categorySelected;
   UserModel? user;
+  UserRolesModel roles = const UserRolesModel();
 
   SettingBloc(
       this.doGetCategories,
@@ -64,6 +66,7 @@ class SettingBloc extends Bloc<SettingEvent, SettingState> {
     }
     categorySelected = null;
     user = null;
+    roles = const UserRolesModel();
     emit(SettingInitial());
   }
 

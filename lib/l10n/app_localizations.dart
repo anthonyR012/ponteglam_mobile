@@ -572,11 +572,11 @@ abstract class AppLocalizations {
   /// **'Enter the verification code.'**
   String get sentenceDigitCodeSended;
 
-  /// No description provided for @sentenceChoosePlace.
+  /// No description provided for @sentenceSwitchRole.
   ///
   /// In en, this message translates to:
-  /// **'Select place'**
-  String get sentenceChoosePlace;
+  /// **'Switch role'**
+  String get sentenceSwitchRole;
 
   /// No description provided for @sentenceSetUpLocation.
   ///
@@ -1361,7 +1361,7 @@ abstract class AppLocalizations {
   /// No description provided for @titleSessionSupplier.
   ///
   /// In en, this message translates to:
-  /// **'Supplier'**
+  /// **'Administrator'**
   String get titleSessionSupplier;
 
   /// No description provided for @workerAgendaTitle.
@@ -1417,6 +1417,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today'**
   String get workerAgendaToday;
+
+  /// No description provided for @titleSessionWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'Stylist'**
+  String get titleSessionWorker;
+
+  /// No description provided for @stylistHomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My bookings'**
+  String get stylistHomeTitle;
+
+  /// No description provided for @stylistTabUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get stylistTabUpcoming;
+
+  /// No description provided for @stylistTabPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get stylistTabPast;
+
+  /// No description provided for @stylistNoPendingBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no pending bookings'**
+  String get stylistNoPendingBookings;
+
+  /// No description provided for @stylistNoPastBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no past bookings yet'**
+  String get stylistNoPastBookings;
+
+  /// No description provided for @stylistClientLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get stylistClientLabel;
+
+  /// No description provided for @stylistPaymentCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get stylistPaymentCash;
+
+  /// No description provided for @stylistPaymentCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get stylistPaymentCard;
+
+  /// No description provided for @stylistCashRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash payment registered'**
+  String get stylistCashRegistered;
+
+  /// No description provided for @stylistCashPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash payment pending'**
+  String get stylistCashPending;
+
+  /// No description provided for @stylistConfirmPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm payment received'**
+  String get stylistConfirmPayment;
+
+  /// No description provided for @stylistConfirmPaymentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you confirm you received the cash payment for this booking?'**
+  String get stylistConfirmPaymentMessage;
+
+  /// No description provided for @stylistConfirmPaymentAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, confirm'**
+  String get stylistConfirmPaymentAction;
+
+  /// No description provided for @stylistPaymentConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment registered. The booking is confirmed.'**
+  String get stylistPaymentConfirmed;
+
+  /// No description provided for @stylistCancelBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel booking'**
+  String get stylistCancelBooking;
+
+  /// No description provided for @stylistBookingCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking cancelled. The client was notified with the reason.'**
+  String get stylistBookingCancelled;
+
+  /// No description provided for @stylistCancelledBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled by'**
+  String get stylistCancelledBy;
+
+  /// No description provided for @stylistCancelReasonShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get stylistCancelReasonShort;
+
+  /// No description provided for @stylistHomeService.
+  ///
+  /// In en, this message translates to:
+  /// **'Home service'**
+  String get stylistHomeService;
+
+  /// No description provided for @stylistAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get stylistAddress;
+
+  /// No description provided for @stylistBookingNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking #{id}'**
+  String stylistBookingNumber(Object id);
+
+  /// No description provided for @stylistLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your bookings'**
+  String get stylistLoadError;
+
+  /// No description provided for @cancelReasonDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel booking'**
+  String get cancelReasonDialogTitle;
+
+  /// No description provided for @cancelReasonDialogMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The booking will be cancelled and the client will be notified with the reason. The client will not pay a fee.'**
+  String get cancelReasonDialogMessage;
+
+  /// No description provided for @cancelReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (required)'**
+  String get cancelReasonLabel;
+
+  /// No description provided for @cancelReasonTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least {min} characters.'**
+  String cancelReasonTooShort(Object min);
+
+  /// No description provided for @cancelReasonTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum {max} characters.'**
+  String cancelReasonTooLong(Object max);
+
+  /// No description provided for @cancelReasonBack.
+  ///
+  /// In en, this message translates to:
+  /// **'No, go back'**
+  String get cancelReasonBack;
+
+  /// No description provided for @cancelReasonConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, cancel'**
+  String get cancelReasonConfirm;
+
+  /// No description provided for @titleWorkerInvitations.
+  ///
+  /// In en, this message translates to:
+  /// **'Work invitations'**
+  String get titleWorkerInvitations;
+
+  /// No description provided for @invitationsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no pending invitations'**
+  String get invitationsEmpty;
+
+  /// No description provided for @invitationsInvitedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'You were invited to work at {name}'**
+  String invitationsInvitedTo(Object name);
+
+  /// No description provided for @invitationAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get invitationAccept;
+
+  /// No description provided for @invitationReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get invitationReject;
+
+  /// No description provided for @invitationAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'You are now part of the team. Choose \"Work at\" in the place selector to start.'**
+  String get invitationAccepted;
+
+  /// No description provided for @invitationRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation rejected.'**
+  String get invitationRejected;
+
+  /// No description provided for @invitationsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your invitations'**
+  String get invitationsLoadError;
+
+  /// No description provided for @placeSectionClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get placeSectionClient;
+
+  /// No description provided for @placeSectionOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'My businesses'**
+  String get placeSectionOwner;
+
+  /// No description provided for @placeSectionWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'Work at'**
+  String get placeSectionWorker;
+
+  /// No description provided for @inviteEmailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the person\'s email'**
+  String get inviteEmailRequired;
+
+  /// No description provided for @inviteEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email'**
+  String get inviteEmailInvalid;
+
+  /// No description provided for @inviteEmailHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'If they don\'t have a PonteGlam account yet, the invitation will reach them when they sign up and verify this email.'**
+  String get inviteEmailHelp;
 }
 
 class _AppLocalizationsDelegate

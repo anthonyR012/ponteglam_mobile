@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:ponte_glam/di/modules_dp.dart';
 import 'package:ponte_glam/di/shared_imports.dart';
 import 'package:ponte_glam/shared/model/user_model.dart';
+import 'package:ponte_glam/src/shared/roles/domain/use_case/do_get_my_roles.dart';
 
 class DoInitApp {
   DoInitApp();
@@ -29,6 +30,7 @@ class DoInitApp {
             return r;
           });
         }
+        await getIt<DoGetMyRoles>()();
         return Right(AlreadyLogin(user ?? UserModel.fromJson(const {})));
       }
       //first time open app

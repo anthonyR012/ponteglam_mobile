@@ -26,7 +26,11 @@ class _WorkerAgendaWidgetState extends State<WorkerAgendaWidget> {
   Future<WorkerAgendaModel> _load() =>
       context.read<WorkerManagementCubit>().getWorkerAgenda(widget.workerId);
 
-  void _reload() => setState(() => _agenda = _load());
+  void _reload() {
+    setState(() {
+      _agenda = _load();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -253,7 +253,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sentenceDigitCodeSended => 'Enter the verification code.';
 
   @override
-  String get sentenceChoosePlace => 'Select place';
+  String get sentenceSwitchRole => 'Switch role';
 
   @override
   String get sentenceSetUpLocation =>
@@ -689,7 +689,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get titleSessionClient => 'Client';
 
   @override
-  String get titleSessionSupplier => 'Supplier';
+  String get titleSessionSupplier => 'Administrator';
 
   @override
   String get workerAgendaTitle => 'Worker\'s schedule';
@@ -717,4 +717,150 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workerAgendaToday => 'Today';
+
+  @override
+  String get titleSessionWorker => 'Stylist';
+
+  @override
+  String get stylistHomeTitle => 'My bookings';
+
+  @override
+  String get stylistTabUpcoming => 'Upcoming';
+
+  @override
+  String get stylistTabPast => 'Past';
+
+  @override
+  String get stylistNoPendingBookings => 'You have no pending bookings';
+
+  @override
+  String get stylistNoPastBookings => 'You have no past bookings yet';
+
+  @override
+  String get stylistClientLabel => 'Client';
+
+  @override
+  String get stylistPaymentCash => 'Cash';
+
+  @override
+  String get stylistPaymentCard => 'Card';
+
+  @override
+  String get stylistCashRegistered => 'Cash payment registered';
+
+  @override
+  String get stylistCashPending => 'Cash payment pending';
+
+  @override
+  String get stylistConfirmPayment => 'Confirm payment received';
+
+  @override
+  String get stylistConfirmPaymentMessage =>
+      'Do you confirm you received the cash payment for this booking?';
+
+  @override
+  String get stylistConfirmPaymentAction => 'Yes, confirm';
+
+  @override
+  String get stylistPaymentConfirmed =>
+      'Payment registered. The booking is confirmed.';
+
+  @override
+  String get stylistCancelBooking => 'Cancel booking';
+
+  @override
+  String get stylistBookingCancelled =>
+      'Booking cancelled. The client was notified with the reason.';
+
+  @override
+  String get stylistCancelledBy => 'Cancelled by';
+
+  @override
+  String get stylistCancelReasonShort => 'Reason';
+
+  @override
+  String get stylistHomeService => 'Home service';
+
+  @override
+  String get stylistAddress => 'Address';
+
+  @override
+  String stylistBookingNumber(Object id) {
+    return 'Booking #$id';
+  }
+
+  @override
+  String get stylistLoadError => 'Could not load your bookings';
+
+  @override
+  String get cancelReasonDialogTitle => 'Cancel booking';
+
+  @override
+  String get cancelReasonDialogMessage =>
+      'The booking will be cancelled and the client will be notified with the reason. The client will not pay a fee.';
+
+  @override
+  String get cancelReasonLabel => 'Reason (required)';
+
+  @override
+  String cancelReasonTooShort(Object min) {
+    return 'Write at least $min characters.';
+  }
+
+  @override
+  String cancelReasonTooLong(Object max) {
+    return 'Maximum $max characters.';
+  }
+
+  @override
+  String get cancelReasonBack => 'No, go back';
+
+  @override
+  String get cancelReasonConfirm => 'Yes, cancel';
+
+  @override
+  String get titleWorkerInvitations => 'Work invitations';
+
+  @override
+  String get invitationsEmpty => 'You have no pending invitations';
+
+  @override
+  String invitationsInvitedTo(Object name) {
+    return 'You were invited to work at $name';
+  }
+
+  @override
+  String get invitationAccept => 'Accept';
+
+  @override
+  String get invitationReject => 'Reject';
+
+  @override
+  String get invitationAccepted =>
+      'You are now part of the team. Choose \"Work at\" in the place selector to start.';
+
+  @override
+  String get invitationRejected => 'Invitation rejected.';
+
+  @override
+  String get invitationsLoadError => 'Could not load your invitations';
+
+  @override
+  String get placeSectionClient => 'Client';
+
+  @override
+  String get placeSectionOwner => 'My businesses';
+
+  @override
+  String get placeSectionWorker => 'Work at';
+
+  @override
+  String get inviteEmailRequired => 'Enter the person\'s email';
+
+  @override
+  String get inviteEmailInvalid => 'Enter a valid email';
+
+  @override
+  String get inviteEmailHelp =>
+      'If they don\'t have a PonteGlam account yet, the invitation will reach them when they sign up and verify this email.';
 }

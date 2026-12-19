@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ponte_glam/config/constant/assets_constant.dart';
+import 'package:ponte_glam/config/utils/session_mode_util.dart';
 import 'package:ponte_glam/config/constant/values_constant.dart';
 import 'package:ponte_glam/config/theme/theme.dart';
 import 'package:ponte_glam/di/shared_imports.dart';
@@ -10,6 +11,7 @@ import 'package:ponte_glam/src/client/sign_in/ui/sign_in_page.dart';
 import 'package:ponte_glam/src/client/splash/ui/introduction_animation_page.dart';
 import 'package:ponte_glam/shared/widgets/icon_center_animation_widget.dart';
 import 'package:ponte_glam/src/supplier/home/ui/home_supplier_page.dart';
+import 'package:ponte_glam/src/worker/home/ui/home_worker_page.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -79,12 +81,26 @@ class _SplashPageState extends State<SplashPage> {
   void _goToHome(UserModel user) {
     getIt<SettingBloc>().user = user;
 
-    final savedPlaceId = getIt<SharedPreferences>().getInt(keyPlace);
-    if (savedPlaceId != null && savedPlaceId != -1) {
-      context.goNamed(HomePageSupplier.routeName);
-    } else {
-      context.goNamed(HomePage.routeName);
+    switch (SessionModeStore.mode) {
+      case UserMode.owner:
+        final savedPlaceId = SessionModeStore.ownerPlaceId;
+        if (savedPlaceId != null) {
+          context.goNamed(HomePageSupplier.routeName);
+          return;
+        }
+      case UserMode.worker:
+        final workerPlaceId = SessionModeStore.workerPlaceId;
+        final profile = workerPlaceId == null
+            ? null
+            : getIt<SettingBloc>().roles.workerProfileFor(workerPlaceId);
+        if (profile != null) {
+          context.goNamed(HomePageWorker.routeName, extra: profile.toJson());
+          return;
+        }
+      case UserMode.client:
+        break;
     }
+    context.goNamed(HomePage.routeName);
   }
 
   void _goToGettingStarted() {

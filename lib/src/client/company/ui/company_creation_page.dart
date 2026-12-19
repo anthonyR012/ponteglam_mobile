@@ -1,3 +1,4 @@
+import 'package:ponte_glam/config/utils/session_mode_util.dart';
 import 'package:fancy_drawer/fancy_drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:ponte_glam/di/shared_imports.dart';
@@ -117,6 +118,7 @@ class _CompanyCreationViewState extends State<CompanyCreationView> {
                 overlayController.hide();
               },
               width: width * 0.9,
+              height: MediaQuery.of(context).size.height * 0.8,
               child: PlaceSelectorMenu(
                 user: user,
                 appLocalization: appLocalization,
@@ -192,7 +194,7 @@ class _CompanyCreationViewState extends State<CompanyCreationView> {
                     ),
                   );
                   if (headquarterId != null) {
-                    getIt<SharedPreferences>().setInt(keyPlace, headquarterId);
+                    SessionModeStore.setOwner(headquarterId);
                   }
 
                   context.pushReplacement(

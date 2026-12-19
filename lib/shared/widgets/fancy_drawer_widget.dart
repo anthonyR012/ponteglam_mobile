@@ -82,7 +82,7 @@ class _FancyDrawerWrapperCustomState extends State<FancyDrawerWrapperCustom> {
       body: Stack(
         children: [
           FancyDrawerWrapper(
-              backgroundColor: widget.sessionRole == SessionRole.supplier
+              backgroundColor: widget.sessionRole != SessionRole.client
                   ? supplierColorTheme
                   : secondaryColorTheme,
               controller: widget.controller,
@@ -94,7 +94,8 @@ class _FancyDrawerWrapperCustomState extends State<FancyDrawerWrapperCustom> {
                     width: width,
                     user: user,
                     appLocalization: appLocalization,
-                    showPlaceSelector: _hasCompany,
+                    showPlaceSelector:
+                        _hasCompany || getIt<SettingBloc>().roles.isWorker,
                     currentHeadquarter: widget.currentHeadquarter),
                 for (int i = 0; i < widget.listButtonNav.length; i++)
                   widget.listButtonNav[i].isLine
@@ -491,6 +492,7 @@ class _HeaderNav extends StatelessWidget {
                         overlayController.hide();
                       },
                       width: width * 0.9,
+                      height: MediaQuery.of(context).size.height * 0.8,
                       child: PlaceSelectorMenu(
                           user: user,
                           appLocalization: appLocalization,
@@ -506,7 +508,7 @@ class _HeaderNav extends StatelessWidget {
                       border: Border.all(color: whiteColorTheme)),
                   child: Center(
                     child: Text(
-                      appLocalization.sentenceChoosePlace,
+                      appLocalization.sentenceSwitchRole,
                       style: const TextStyle(
                           color: whiteColorTheme,
                           fontFamily: fontFamilyMontserrat,

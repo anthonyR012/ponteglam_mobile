@@ -27,6 +27,9 @@ import 'package:ponte_glam/src/client/sign_up/ui/sign_up_page.dart';
 import 'package:ponte_glam/src/client/splash/ui/introduction_animation_page.dart';
 import 'package:ponte_glam/src/client/splash/ui/splash_page.dart';
 import 'package:ponte_glam/src/supplier/home/ui/home_supplier_page.dart';
+import 'package:ponte_glam/src/shared/roles/data/model/user_roles_model.dart';
+import 'package:ponte_glam/src/worker/home/ui/home_worker_page.dart';
+import 'package:ponte_glam/src/worker/invitation/ui/worker_invitations_page.dart';
 import 'package:ponte_glam/src/supplier/notification/ui/supplier_notification_page.dart';
 import 'package:ponte_glam/src/supplier/service/ui/create_service_page.dart';
 import 'package:ponte_glam/src/supplier/service/ui/supplier_service_detail_page.dart';
@@ -242,6 +245,28 @@ final GoRouter router = GoRouter(
           ),
         ]),
     GoRoute(
+      path: '/${HomePageWorker.routeName}',
+      name: HomePageWorker.routeName,
+      redirect: (context, state) =>
+          _workerProfileFrom(state.extra) == null ? '/${HomePage.routeName}' : null,
+      pageBuilder: (context, state) {
+        return CustomTransitionPage(
+            key: state.pageKey,
+            child: HomePageWorker(profile: _workerProfileFrom(state.extra)!),
+            transitionsBuilder: trasitionsAnimationScale);
+      },
+    ),
+    GoRoute(
+      path: '/${WorkerInvitationsPage.routeName}',
+      name: WorkerInvitationsPage.routeName,
+      pageBuilder: (context, state) {
+        return CustomTransitionPage(
+            key: state.pageKey,
+            child: const WorkerInvitationsPage(),
+            transitionsBuilder: trasitionsAnimationSlide);
+      },
+    ),
+    GoRoute(
       path: "/${NotificationPage.routeName}",
       name: NotificationPage.routeName,
       pageBuilder: (context, state) {
@@ -384,4 +409,10 @@ Widget trasitionsAnimationScale(context, animation, secondaryAnimation, child) {
     scale: animation.drive(tween),
     child: child,
   );
+}
+
+WorkerProfileModel? _workerProfileFrom(Object? extra) {
+  if (extra is WorkerProfileModel) return extra;
+  if (extra is Map<String, dynamic>) return WorkerProfileModel.fromJson(extra);
+  return getIt<SettingBloc>().roles.workerProfiles.firstOrNull;
 }

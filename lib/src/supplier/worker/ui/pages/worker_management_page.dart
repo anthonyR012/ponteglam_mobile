@@ -46,7 +46,7 @@ class _WorkerManagementPageState extends State<WorkerManagementPage> {
               )
             : null,
         title: const Text(
-          'Gestión de Staff',
+          'Personal',
           style: TextStyle(
             fontWeight: FontWeight.bold,
             color: whiteColorTheme,

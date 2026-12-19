@@ -41,7 +41,7 @@ class WorkerApiDatasource implements WorkerDatasource {
   }
 
   @override
-  Future<void> onboardWorker({
+  Future<String?> onboardWorker({
     required String authToken,
     required int headquarterId,
     required bool isAnonymous,
@@ -73,6 +73,8 @@ class WorkerApiDatasource implements WorkerDatasource {
       }
       throw Exception('Error al registrar trabajador: ${response.statusCode}');
     }
+
+    return isAnonymous ? null : response.data['message'];
   }
 
   @override

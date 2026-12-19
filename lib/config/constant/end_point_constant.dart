@@ -23,6 +23,7 @@ class EndPoints {
   String get updateUserPasswordUrl => "$baseUrl/users/api/update-password/";
 
   // User profile
+  String get meUrl => "$baseUrl/users/api/me/";
   String get updateUserInformationUrl =>
       "$baseUrl/users/api/update-information/";
   String get listAddressesUserUrl => "$baseUrl/users/api/list-user-address/";
@@ -119,6 +120,12 @@ class EndPoints {
       "$baseUrl/workers/api/manage-staff/$workerId/appointments/";
   String removeWorkerFromHqUrl(int workerId) =>
       "$baseUrl/workers/api/manage-staff/$workerId/remove-from-hq/";
+
+  // Worker (stylist)
+  String get myAppointmentsUrl => "$baseUrl/workers/api/my-appointments/";
+  String get myInvitationsUrl => "$baseUrl/workers/api/my-invitations/";
+  String respondInvitationUrl(int invitationId) =>
+      "$baseUrl/workers/api/my-invitations/$invitationId/respond/";
 
   // Appointments
   String get createAppointmentUrl =>

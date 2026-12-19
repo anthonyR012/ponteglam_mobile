@@ -1,3 +1,4 @@
+import 'package:ponte_glam/config/utils/session_mode_util.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:fancy_drawer/fancy_drawer.dart';
@@ -152,7 +153,7 @@ class _EditCompanyViewState extends State<_EditCompanyView> {
             ),
           );
           if (_isDeleting) {
-            getIt<SharedPreferences>().remove(keyPlace).then((_) {
+            SessionModeStore.setClient().then((_) {
               if (ctx.mounted) ctx.goNamed(HomePage.routeName);
             });
           } else {

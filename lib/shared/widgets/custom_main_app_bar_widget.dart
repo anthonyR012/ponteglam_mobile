@@ -52,7 +52,7 @@ class _CustomMainAppBarState extends State<CustomMainAppBar> {
     final bool showLeading =
         widget.iconMenu || (widget.controllerMenu == null && context.canPop());
 
-    final bool isSupplier = widget.sessionRole == SessionRole.supplier;
+    final bool isSupplier = widget.sessionRole != SessionRole.client;
 
     return AppBar(
       automaticallyImplyLeading: false,

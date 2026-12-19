@@ -15,7 +15,7 @@ class SessionUserLabel extends StatelessWidget {
     final name = (user?.fullName?.trim().isNotEmpty ?? false)
         ? user!.fullName!.trim()
         : (user?.email ?? '');
-    final isSupplier = role == SessionRole.supplier;
+    final isSupplier = role != SessionRole.client;
 
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -46,7 +46,11 @@ class SessionUserLabel extends StatelessWidget {
             ),
           ),
           child: Text(
-            (isSupplier ? l10n.titleSessionSupplier : l10n.titleSessionClient)
+            switch (role) {
+              SessionRole.client => l10n.titleSessionClient,
+              SessionRole.supplier => l10n.titleSessionSupplier,
+              SessionRole.worker => l10n.titleSessionWorker,
+            }
                 .toUpperCase(),
             style: TextStyle(
               fontSize: 8,

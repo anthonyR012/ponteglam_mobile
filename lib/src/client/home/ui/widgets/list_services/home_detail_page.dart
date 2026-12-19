@@ -114,12 +114,8 @@ class _HomeDetailPageState extends State<HomeDetailPage> {
     return BlocBuilder<HomeBloc, HomeState>(
       builder: (context, state) {
         final headquarters = _headquarterCubit.headquarters;
-        bool isLoading = state is HomeIsLoading ||
-            (state is! GetHeadquartersLoaded &&
-                state is! HomeError &&
-                headquarters.isEmpty);
-        if ((state is HomeError || state is GetHeadquartersLoaded) &&
-            headquarters.isEmpty) {
+        final bool isLoading = state is HomeIsLoading || state is HomeInitial;
+        if (!isLoading && headquarters.isEmpty) {
           String message = state is HomeError
               ? state.messageError
               : getIt<AppLocalizations>().failureNoFound("servicios");

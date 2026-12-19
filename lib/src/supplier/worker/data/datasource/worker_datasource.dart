@@ -8,7 +8,7 @@ abstract class WorkerDatasource {
     required int headquarterId,
   });
 
-  Future<void> onboardWorker({
+  Future<String?> onboardWorker({
     required String authToken,
     required int headquarterId,
     required bool isAnonymous,
