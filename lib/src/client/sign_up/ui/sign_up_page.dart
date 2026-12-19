@@ -113,7 +113,6 @@ class _SignUpPageState extends State<SignUpPage> {
       context.pushReplacementNamed(
         ConfirmationAccountPage.routeName,
         extra: state.user,
-        queryParameters: {'canSendCode': 'true'},
       );
       context.read<SignUpCubit>().resetState();
     }

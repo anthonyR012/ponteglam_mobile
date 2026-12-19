@@ -47,7 +47,7 @@ class _AddonManagementPageState extends State<AddonManagementPage> {
       appBar: AppBar(
         elevation: 0,
         centerTitle: true,
-        backgroundColor: secondaryColorTheme,
+        backgroundColor: supplierColorTheme,
         iconTheme: const IconThemeData(color: whiteColorTheme),
         leading: widget.controllerMenu != null
             ? IconButton(

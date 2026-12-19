@@ -176,7 +176,7 @@ class _BookPageState extends State<BookPage> {
         },
         child: Scaffold(
           appBar: PreferredSize(
-            preferredSize: const Size.fromHeight(80),
+            preferredSize: const Size.fromHeight(96),
             child: CustomMainAppBar(
               iconMenu: true,
               leftContent: 40,

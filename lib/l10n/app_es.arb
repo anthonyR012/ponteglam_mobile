@@ -264,5 +264,16 @@
   "nequiLabel": "Número de Cuenta Nequi",
   "nequiNumberPlaceholder": "Ingresa el número de Nequi (ej: 3001234567)",
   "invalidNequiNumber": "Número de Nequi inválido. Debe ser un formato de teléfono válido.",
-  "verificationCodeLabel": "Código de Verificación"
+  "verificationCodeLabel": "Código de Verificación",
+  "titleSessionClient": "Cliente",
+  "titleSessionSupplier": "Proveedor",
+  "workerAgendaTitle": "Agenda del trabajador",
+  "workerAgendaInProgress": "En servicio ahora",
+  "workerAgendaFree": "Disponible, sin servicio en curso",
+  "workerAgendaUpcoming": "Próximas citas",
+  "workerAgendaEmpty": "Sin citas pendientes",
+  "workerAgendaPending": "Por confirmar",
+  "workerAgendaConfirmed": "Confirmada",
+  "workerAgendaError": "No se pudo cargar la agenda",
+  "workerAgendaToday": "Hoy"
 }

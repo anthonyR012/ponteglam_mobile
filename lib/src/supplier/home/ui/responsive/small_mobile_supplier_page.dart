@@ -1,6 +1,5 @@
 import 'package:fancy_drawer/fancy_drawer.dart';
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:ponte_glam/config/constant/assets_constant.dart';
 import 'package:ponte_glam/config/theme/theme.dart';
 import 'package:ponte_glam/config/utils/navigation_util.dart';
@@ -58,6 +57,7 @@ class _SmallMobileHomeSupplierPageState
     final appLocalization = getIt<AppLocalizations>();
     return SafeArea(
       child: FancyDrawerWrapperCustom(
+          sessionRole: SessionRole.supplier,
           controller: widget.controllerMenu,
           notifierNav: widget.notifierNav,
           currentHeadquarter: widget.headquarter,
@@ -94,16 +94,6 @@ class _SmallMobileHomeSupplierPageState
             //   icon: iconBuilding,
             //   goto: CreateHeadquarterPage.routeName,
             // ),
-            ButtonNavModel(
-              description: "Ayuda / PQRS",
-              iconData: Icons.help_outline_rounded,
-              onTapButton: () async {
-                final url = Uri.parse(getIt<EndPoints>().createPQRSUrl);
-                if (await canLaunchUrl(url)) {
-                  await launchUrl(url, mode: LaunchMode.externalApplication);
-                }
-              },
-            ),
 
             // ButtonNavModel(
             //     description: appLocalization.titleWallet,
@@ -115,7 +105,7 @@ class _SmallMobileHomeSupplierPageState
             backgroundColor: backgroundColorTheme,
             body: ListenableBuilder(
               builder: (context, child) {
-                 switch (widget.notifierNav.routeName) {
+                switch (widget.notifierNav.routeName) {
                   case HomePageSupplier.routeName:
                     return HomeDetailSupplierPage(
                       controllerMenu: widget.controllerMenu,

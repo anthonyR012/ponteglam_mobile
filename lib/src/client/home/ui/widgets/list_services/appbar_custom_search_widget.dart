@@ -8,6 +8,7 @@ import 'package:ponte_glam/config/constant/values_constant.dart';
 import 'package:ponte_glam/di/shared_imports.dart';
 import 'package:ponte_glam/src/client/profile/ui/profile_page.dart';
 import 'package:ponte_glam/src/client/profile/ui/widgets/addresses_widgets/adresses_available_widget.dart';
+import 'package:ponte_glam/shared/widgets/session_user_label_widget.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class AnimatedAppBarCustomSearch extends StatefulWidget {
@@ -66,16 +67,7 @@ class _AnimatedAppBarCustomSearchState extends State<AnimatedAppBarCustomSearch>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                getIt<AppLocalizations>().titleServices.toUpperCase(),
-                style: const TextStyle(
-                  fontSize: 10,
-                  letterSpacing: 1.2,
-                  fontFamily: fontFamilyMontserrat,
-                  fontWeight: FontWeight.bold,
-                  color: secondaryColorTheme,
-                ),
-              ),
+              const SessionUserLabel(role: SessionRole.client),
               const SizedBox(height: 4),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),

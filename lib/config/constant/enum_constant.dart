@@ -34,5 +34,7 @@ enum ActionButtonLog { confirm, start, cancel, step }
 
 enum PlatformType { android, ios, web }
 
+enum SessionRole { client, supplier }
+
 
 enum MapTypeInteraction { normal, marker }

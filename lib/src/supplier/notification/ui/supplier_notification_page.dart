@@ -14,7 +14,8 @@ class SupplierNotificationPage extends StatelessWidget {
   final FancyDrawerController? controllerMenu;
   final HeadquarterModel? headquarter;
 
-  const SupplierNotificationPage({super.key, this.companyId, this.controllerMenu, this.headquarter});
+  const SupplierNotificationPage(
+      {super.key, this.companyId, this.controllerMenu, this.headquarter});
 
   @override
   Widget build(BuildContext context) {
@@ -22,14 +23,15 @@ class SupplierNotificationPage extends StatelessWidget {
 
     return Scaffold(
       appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(100.0),
+        preferredSize: const Size.fromHeight(116.0),
         child: CustomMainAppBar(
           iconMenu: controllerMenu != null,
           controllerMenu: controllerMenu,
+          sessionRole: SessionRole.supplier,
           leftContent: 40,
           top: 20,
           textAppBar: getIt<AppLocalizations>().titleNotification,
-          subtitleAppBar: headquarter?.name ?? user.fullName ?? '',
+          subtitleAppBar: headquarter?.name,
           trailingAppBar: CircleImageProfile(
             size: MediaQuery.of(context).size.width * 0.13,
             showSubIcon: false,

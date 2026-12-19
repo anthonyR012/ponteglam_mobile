@@ -687,4 +687,37 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get verificationCodeLabel => 'Código de Verificación';
+
+  @override
+  String get titleSessionClient => 'Cliente';
+
+  @override
+  String get titleSessionSupplier => 'Proveedor';
+
+  @override
+  String get workerAgendaTitle => 'Agenda del trabajador';
+
+  @override
+  String get workerAgendaInProgress => 'En servicio ahora';
+
+  @override
+  String get workerAgendaFree => 'Disponible, sin servicio en curso';
+
+  @override
+  String get workerAgendaUpcoming => 'Próximas citas';
+
+  @override
+  String get workerAgendaEmpty => 'Sin citas pendientes';
+
+  @override
+  String get workerAgendaPending => 'Por confirmar';
+
+  @override
+  String get workerAgendaConfirmed => 'Confirmada';
+
+  @override
+  String get workerAgendaError => 'No se pudo cargar la agenda';
+
+  @override
+  String get workerAgendaToday => 'Hoy';
 }

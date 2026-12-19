@@ -221,7 +221,7 @@ class _CreateServiceViewState extends State<CreateServiceView> {
         return Scaffold(
           backgroundColor: backgroundColorTheme,
           appBar: AppBar(
-            backgroundColor: secondaryColorTheme,
+            backgroundColor: supplierColorTheme,
             elevation: 0,
             iconTheme: const IconThemeData(color: whiteColorTheme),
             title: Text(
@@ -429,7 +429,6 @@ class _CreateServiceViewState extends State<CreateServiceView> {
             const SizedBox(height: spaceBetween10),
             _buildCard(children: [_buildAmenitiesSelector(cubit)]),
             const SizedBox(height: spaceBetween10 * 3),
-
             ButtonMain(
               width: width,
               textButton:

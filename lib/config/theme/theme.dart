@@ -15,6 +15,7 @@ const Color cancelColorTheme = Color(0xFFF80707);
 const Color greyBlockColorTheme = Color(0xFFD0D5DD);
 const Color cardColorTheme = Colors.white;
 const Color appBarColorTheme = Color(0xFF091522);
+const Color supplierColorTheme = Color(0xFF4A2A4D);
 const Color borderColorTheme = Color(0xFF3A3A42);
 const Color borderColorActiveTheme = Color(0xFFFFFFFF);
 Color linearColorTheme = const Color(0xFF176FF2).withValues(alpha: 0.5);

@@ -71,7 +71,7 @@ class _AppointmentHistoryState extends State<AppointmentHistory>
       value: _cubit,
       child: Scaffold(
         appBar: PreferredSize(
-          preferredSize: const Size.fromHeight(100.0),
+          preferredSize: const Size.fromHeight(116.0),
           child: CustomMainAppBar(
             iconMenu: widget.controllerMenu != null,
             controllerMenu: widget.controllerMenu,

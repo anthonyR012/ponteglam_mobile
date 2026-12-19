@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ponte_glam/src/supplier/worker/data/model/staff_member_model.dart';
 import 'package:ponte_glam/src/supplier/worker/ui/widgets/service_association_widget.dart';
+import 'package:ponte_glam/src/supplier/worker/ui/widgets/worker_agenda_widget.dart';
 import 'package:ponte_glam/src/supplier/worker/ui/widgets/time_block_widget.dart';
 import 'package:ponte_glam/core/utils/image_url_helper.dart';
 
@@ -17,6 +18,13 @@ class WorkerDetailPanel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildHeader(),
+          const SizedBox(height: 24),
+
+          WorkerAgendaWidget(
+            key: ValueKey(worker.workerId),
+            workerId: worker.workerId,
+          ),
+
           const SizedBox(height: 24),
 
           // Panel de Servicios

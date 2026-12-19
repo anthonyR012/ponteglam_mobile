@@ -76,8 +76,6 @@ Destinos soportados (contrato con el backend, ver `ponteglam-api-contract`):
 | `supplier_appointments` | Home del proveedor / agenda |
 | desconocido | No navega (intencional) |
 
-El backend también envía `confirm_cash` (al finalizar una cita en efectivo) y **hoy no tiene caso**:
-si se implementa, agregarlo en `notification_handler.dart`, `cloud_messaging.dart` y
-`local_notification_service.dart`.
+El backend ya no envía `confirm_cash` (se eliminó la confirmación del cobro en efectivo).
 
 Al agregar un destino nuevo: ruta en el router, caso en los tres archivos y valor acordado con el backend.

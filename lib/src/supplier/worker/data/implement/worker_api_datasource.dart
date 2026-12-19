@@ -6,6 +6,7 @@ import 'package:ponte_glam/config/constant/keys_constant.dart';
 import 'package:ponte_glam/config/constant/values_constant.dart';
 import 'package:ponte_glam/src/supplier/worker/data/datasource/worker_datasource.dart';
 import 'package:ponte_glam/src/supplier/worker/data/model/staff_member_model.dart';
+import 'package:ponte_glam/src/supplier/worker/data/model/worker_agenda_model.dart';
 import 'package:ponte_glam/src/supplier/worker/data/model/worker_block_model.dart';
 
 class WorkerApiDatasource implements WorkerDatasource {
@@ -152,6 +153,30 @@ class WorkerApiDatasource implements WorkerDatasource {
       }
       throw Exception('Error al bloquear horario: ${response.statusCode}');
     }
+  }
+
+  @override
+  Future<WorkerAgendaModel> getWorkerAgenda({
+    required String authToken,
+    required int workerId,
+  }) async {
+    final response = await _dio
+        .get(
+          _endPoints.workerAppointmentsUrl(workerId),
+          options: Options(
+              headers: {HttpHeaders.authorizationHeader: 'Token $authToken'}),
+        )
+        .timeout(const Duration(seconds: timeOutApi));
+
+    if (response.statusCode == HTTP_200_OK) {
+      return WorkerAgendaModel.fromJson(response.data['success']);
+    }
+
+    if (response.data is Map) {
+      final errorMsg = response.data[keyErr] ?? response.data[keyDetail];
+      if (errorMsg != null) throw Exception(errorMsg);
+    }
+    throw Exception('Error al obtener la agenda: ${response.statusCode}');
   }
 
   @override

@@ -20,9 +20,8 @@ class AppointmentModel {
   final bool canCancel;
   final bool canReschedule;
   final bool canReview;
-  final bool cashReceived;
-  final bool canConfirmCash;
   final String? rescheduleMessage;
+  final String? clientName;
   final String paymentMethod;
   final bool isHomeService;
   final AddressModel? homeAddress;
@@ -44,9 +43,8 @@ class AppointmentModel {
     required this.canCancel,
     required this.canReschedule,
     required this.canReview,
-    this.cashReceived = false,
-    this.canConfirmCash = false,
     this.rescheduleMessage,
+    this.clientName,
     this.paymentMethod = 'card',
     this.isHomeService = false,
     this.homeAddress,
@@ -74,9 +72,8 @@ class AppointmentModel {
         canCancel: json['can_cancel'] ?? false,
         canReschedule: json['can_reschedule'] ?? false,
         canReview: json['can_review'] ?? false,
-        cashReceived: json['cash_received'] ?? false,
-        canConfirmCash: json['can_confirm_cash'] ?? false,
         rescheduleMessage: json['reschedule_message'],
+        clientName: json['client_name'],
         paymentMethod: json['payment_method'] ?? 'card',
         isHomeService: json['is_home_service'] ?? false,
         homeAddress: json['home_address'] != null ? AddressModel.fromJson(json['home_address']) : null,

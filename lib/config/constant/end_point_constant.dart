@@ -115,6 +115,8 @@ class EndPoints {
       "$baseUrl/workers/api/manage-staff/$workerId/unlink-service/";
   String addWorkerBlockUrl(int workerId) =>
       "$baseUrl/workers/api/manage-staff/$workerId/add-block/";
+  String workerAppointmentsUrl(int workerId) =>
+      "$baseUrl/workers/api/manage-staff/$workerId/appointments/";
   String removeWorkerFromHqUrl(int workerId) =>
       "$baseUrl/workers/api/manage-staff/$workerId/remove-from-hq/";
 

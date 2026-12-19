@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ponte_glam/shared/model/service_model.dart';
+import 'package:ponte_glam/src/supplier/worker/data/model/worker_agenda_model.dart';
 import 'package:ponte_glam/src/supplier/worker/data/model/worker_block_model.dart';
 import 'package:ponte_glam/src/supplier/worker/domain/repository/worker_repository.dart';
 import 'worker_management_state.dart';
@@ -97,6 +98,9 @@ class WorkerManagementCubit extends Cubit<WorkerManagementState> {
       emit(state.copyWith(isActionLoading: false));
     }
   }
+
+  Future<WorkerAgendaModel> getWorkerAgenda(int workerId) =>
+      _repository.getWorkerAgenda(workerId);
 
   Future<void> removeWorkerFromHq(int workerId) async {
     emit(state.copyWith(isActionLoading: true));

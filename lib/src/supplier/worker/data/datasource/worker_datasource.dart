@@ -1,4 +1,5 @@
 import 'package:ponte_glam/src/supplier/worker/data/model/staff_member_model.dart';
+import 'package:ponte_glam/src/supplier/worker/data/model/worker_agenda_model.dart';
 import 'package:ponte_glam/src/supplier/worker/data/model/worker_block_model.dart';
 
 abstract class WorkerDatasource {
@@ -32,6 +33,11 @@ abstract class WorkerDatasource {
     required String authToken,
     required int workerId,
     required WorkerBlockModel block,
+  });
+
+  Future<WorkerAgendaModel> getWorkerAgenda({
+    required String authToken,
+    required int workerId,
   });
 
   Future<void> removeFromHq({

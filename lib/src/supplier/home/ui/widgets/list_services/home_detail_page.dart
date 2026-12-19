@@ -414,8 +414,8 @@ class _HeadquartersSectionHeader extends StatelessWidget {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  secondaryColorTheme,
-                  secondaryColorTheme.withValues(alpha: 0.8),
+                  supplierColorTheme,
+                  supplierColorTheme.withValues(alpha: 0.8),
                 ],
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
@@ -423,7 +423,7 @@ class _HeadquartersSectionHeader extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
-                  color: secondaryColorTheme.withValues(alpha: 0.2),
+                  color: supplierColorTheme.withValues(alpha: 0.2),
                   blurRadius: 8,
                   offset: const Offset(0, 4),
                 ),

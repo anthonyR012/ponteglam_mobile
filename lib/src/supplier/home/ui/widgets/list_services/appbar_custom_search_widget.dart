@@ -4,6 +4,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ponte_glam/config/constant/assets_constant.dart';
 import 'package:ponte_glam/config/theme/theme.dart';
 import 'package:ponte_glam/config/constant/values_constant.dart';
+import 'package:ponte_glam/config/constant/enum_constant.dart';
+import 'package:ponte_glam/shared/widgets/session_user_label_widget.dart';
 
 class AnimatedAppBarCustomSearch extends StatefulWidget {
   const AnimatedAppBarCustomSearch(
@@ -30,7 +32,8 @@ class AnimatedAppBarCustomSearch extends StatefulWidget {
       _AnimatedAppBarCustomSearchState();
 }
 
-class _AnimatedAppBarCustomSearchState extends State<AnimatedAppBarCustomSearch> {
+class _AnimatedAppBarCustomSearchState
+    extends State<AnimatedAppBarCustomSearch> {
   @override
   void initState() {
     super.initState();
@@ -40,16 +43,7 @@ class _AnimatedAppBarCustomSearchState extends State<AnimatedAppBarCustomSearch>
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          widget.companyName.toUpperCase(),
-          style: const TextStyle(
-            fontSize: 10,
-            letterSpacing: 1.2,
-            fontFamily: fontFamilyMontserrat,
-            fontWeight: FontWeight.bold,
-            color: secondaryColorTheme,
-          ),
-        ),
+        const SessionUserLabel(role: SessionRole.supplier),
         const SizedBox(height: 4),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -75,7 +69,9 @@ class _AnimatedAppBarCustomSearchState extends State<AnimatedAppBarCustomSearch>
               const SizedBox(width: 8),
               Flexible(
                 child: Text(
-                  widget.companyAddress,
+                  [widget.companyName, widget.companyAddress]
+                      .where((part) => part.isNotEmpty)
+                      .join(' · '),
                   style: const TextStyle(
                     fontFamily: fontFamilyLora,
                     fontSize: bodySize - 3,
@@ -99,7 +95,7 @@ class _AnimatedAppBarCustomSearchState extends State<AnimatedAppBarCustomSearch>
       height: 90,
       padding: const EdgeInsets.all(15.0),
       decoration: const BoxDecoration(
-          color: appBarColorTheme,
+          color: supplierColorTheme,
           borderRadius: BorderRadius.only(
               bottomLeft: Radius.circular(rounded28),
               bottomRight: Radius.circular(rounded28))),
@@ -117,7 +113,7 @@ class _AnimatedAppBarCustomSearchState extends State<AnimatedAppBarCustomSearch>
                 },
                 child: Container(
                   decoration: BoxDecoration(
-                    color: appBarColorTheme,
+                    color: supplierColorTheme,
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
@@ -151,7 +147,7 @@ class _AnimatedAppBarCustomSearchState extends State<AnimatedAppBarCustomSearch>
             opacity: widget.pathRigthIcon.isNotEmpty ? 1 : 0,
             child: Container(
               decoration: BoxDecoration(
-                color: appBarColorTheme,
+                color: supplierColorTheme,
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(

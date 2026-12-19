@@ -2,6 +2,7 @@ import 'package:ponte_glam/config/constant/keys_constant.dart';
 import 'package:ponte_glam/device/storage/istorage.dart';
 import 'package:ponte_glam/src/supplier/worker/data/datasource/worker_datasource.dart';
 import 'package:ponte_glam/src/supplier/worker/data/model/staff_member_model.dart';
+import 'package:ponte_glam/src/supplier/worker/data/model/worker_agenda_model.dart';
 import 'package:ponte_glam/src/supplier/worker/data/model/worker_block_model.dart';
 import 'package:ponte_glam/src/supplier/worker/domain/repository/worker_repository.dart';
 
@@ -49,6 +50,11 @@ class WorkerRepositoryImplement implements WorkerRepository {
   @override
   Future<void> addBlock(int workerId, WorkerBlockModel block) async {
     return _datasource.addBlock(authToken: await _token, workerId: workerId, block: block);
+  }
+
+  @override
+  Future<WorkerAgendaModel> getWorkerAgenda(int workerId) async {
+    return _datasource.getWorkerAgenda(authToken: await _token, workerId: workerId);
   }
 
   @override

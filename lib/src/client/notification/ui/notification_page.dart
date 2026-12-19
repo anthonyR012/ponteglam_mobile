@@ -20,14 +20,13 @@ class NotificationPage extends StatelessWidget {
 
     return Scaffold(
       appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(100.0),
+        preferredSize: const Size.fromHeight(116.0),
         child: CustomMainAppBar(
           iconMenu: controllerMenu != null,
           controllerMenu: controllerMenu,
           leftContent: 40,
           top: 20,
           textAppBar: getIt<AppLocalizations>().titleNotification,
-          subtitleAppBar: user.fullName!,
           trailingAppBar: CircleImageProfile(
             size: MediaQuery.of(context).size.width * 0.13,
             showSubIcon: false,

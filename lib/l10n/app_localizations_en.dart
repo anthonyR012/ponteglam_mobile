@@ -684,4 +684,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get verificationCodeLabel => 'Verification Code';
+
+  @override
+  String get titleSessionClient => 'Client';
+
+  @override
+  String get titleSessionSupplier => 'Supplier';
+
+  @override
+  String get workerAgendaTitle => 'Worker\'s schedule';
+
+  @override
+  String get workerAgendaInProgress => 'In service now';
+
+  @override
+  String get workerAgendaFree => 'Available, no service in progress';
+
+  @override
+  String get workerAgendaUpcoming => 'Upcoming appointments';
+
+  @override
+  String get workerAgendaEmpty => 'No pending appointments';
+
+  @override
+  String get workerAgendaPending => 'Awaiting confirmation';
+
+  @override
+  String get workerAgendaConfirmed => 'Confirmed';
+
+  @override
+  String get workerAgendaError => 'Could not load the schedule';
+
+  @override
+  String get workerAgendaToday => 'Today';
 }

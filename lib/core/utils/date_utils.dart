@@ -27,6 +27,14 @@ class AppDateUtils {
           {String pattern = 'dd/MM/yyyy hh:mm a'}) =>
       DateFormat(pattern).format(dt);
 
+  /// Long Spanish date, e.g. "30 de marzo de 2026".
+  static String formatLongDate(DateTime dt) =>
+      DateFormat("d 'de' MMMM 'de' y", 'es').format(dt);
+
+  /// 12-hour time in Spanish, e.g. "10:30 a. m.".
+  static String formatTime12(DateTime dt) =>
+      DateFormat('h:mm a', 'es').format(dt);
+
   /// Serialize a [tz.TZDateTime] to ISO 8601 with timezone offset.
   /// Use this before sending any datetime value to the API.
   /// Example output: "2026-04-14T15:00:00-0500"

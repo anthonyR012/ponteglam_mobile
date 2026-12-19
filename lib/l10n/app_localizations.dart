@@ -1351,6 +1351,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Verification Code'**
   String get verificationCodeLabel;
+
+  /// No description provided for @titleSessionClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get titleSessionClient;
+
+  /// No description provided for @titleSessionSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier'**
+  String get titleSessionSupplier;
+
+  /// No description provided for @workerAgendaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Worker\'s schedule'**
+  String get workerAgendaTitle;
+
+  /// No description provided for @workerAgendaInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In service now'**
+  String get workerAgendaInProgress;
+
+  /// No description provided for @workerAgendaFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Available, no service in progress'**
+  String get workerAgendaFree;
+
+  /// No description provided for @workerAgendaUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming appointments'**
+  String get workerAgendaUpcoming;
+
+  /// No description provided for @workerAgendaEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending appointments'**
+  String get workerAgendaEmpty;
+
+  /// No description provided for @workerAgendaPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting confirmation'**
+  String get workerAgendaPending;
+
+  /// No description provided for @workerAgendaConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get workerAgendaConfirmed;
+
+  /// No description provided for @workerAgendaError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the schedule'**
+  String get workerAgendaError;
+
+  /// No description provided for @workerAgendaToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get workerAgendaToday;
 }
 
 class _AppLocalizationsDelegate

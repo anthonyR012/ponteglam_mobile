@@ -21,6 +21,7 @@ class FancyDrawerWrapperCustom extends StatefulWidget {
       required this.child,
       required this.listButtonNav,
       required this.notifierNav,
+      this.sessionRole = SessionRole.client,
       this.currentHeadquarter});
 
   final FancyDrawerController controller;
@@ -28,6 +29,7 @@ class FancyDrawerWrapperCustom extends StatefulWidget {
   final List<ButtonNavModel> listButtonNav;
   final Widget child;
   final HeadquarterModel? currentHeadquarter;
+  final SessionRole sessionRole;
 
   @override
   State<FancyDrawerWrapperCustom> createState() =>
@@ -40,7 +42,8 @@ class _FancyDrawerWrapperCustomState extends State<FancyDrawerWrapperCustom> {
   @override
   void initState() {
     super.initState();
-    if (widget.currentHeadquarter != null && widget.currentHeadquarter!.id != 0) {
+    if (widget.currentHeadquarter != null &&
+        widget.currentHeadquarter!.id != 0) {
       _hasCompany = true;
     }
     _checkUserCompanies();
@@ -79,7 +82,9 @@ class _FancyDrawerWrapperCustomState extends State<FancyDrawerWrapperCustom> {
       body: Stack(
         children: [
           FancyDrawerWrapper(
-              backgroundColor: secondaryColorTheme,
+              backgroundColor: widget.sessionRole == SessionRole.supplier
+                  ? supplierColorTheme
+                  : secondaryColorTheme,
               controller: widget.controller,
               hideOnContentTap: false,
               cornerRadius: rounded28,
@@ -163,7 +168,8 @@ class _FancyDrawerWrapperCustomState extends State<FancyDrawerWrapperCustom> {
                                       shape: BoxShape.circle,
                                       boxShadow: [
                                         BoxShadow(
-                                          color: Colors.black.withValues(alpha: 0.25),
+                                          color: Colors.black
+                                              .withValues(alpha: 0.25),
                                           blurRadius: 10,
                                           offset: const Offset(0, 4),
                                         ),
@@ -441,7 +447,8 @@ class _HeaderNav extends StatelessWidget {
     final bool isLocalImage = imageToShow != null &&
         (imageToShow.startsWith('/') ||
             imageToShow.startsWith('file://') ||
-            (!imageToShow.startsWith('http') && !imageToShow.startsWith('assets')));
+            (!imageToShow.startsWith('http') &&
+                !imageToShow.startsWith('assets')));
 
     return Row(
       children: [
@@ -451,7 +458,8 @@ class _HeaderNav extends StatelessWidget {
           child: CircleImageProfile(
             size: width * 0.13,
             showSubIcon: false,
-            typeSourceImage: isLocalImage ? TypeSourceImage.file : TypeSourceImage.network,
+            typeSourceImage:
+                isLocalImage ? TypeSourceImage.file : TypeSourceImage.network,
             imageMain: imageToShow,
           ),
         ),

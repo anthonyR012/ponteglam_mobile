@@ -144,14 +144,13 @@ class _CompanyCreationViewState extends State<CompanyCreationView> {
     return Scaffold(
       backgroundColor: whiteColorTheme,
       appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(100.0),
+        preferredSize: const Size.fromHeight(116.0),
         child: CustomMainAppBar(
           iconMenu: widget.controllerMenu != null,
           controllerMenu: widget.controllerMenu,
           leftContent: 40,
           top: 20,
           textAppBar: 'Ofrecer servicio',
-          subtitleAppBar: user.fullName ?? '',
           trailingAppBar: CircleImageProfile(
             size: MediaQuery.of(context).size.width * 0.13,
             showSubIcon: false,

@@ -281,5 +281,16 @@
   "nequiLabel": "Nequi Account Number",
   "nequiNumberPlaceholder": "Enter Nequi number (e.g. 3001234567)",
   "invalidNequiNumber": "Invalid Nequi number. Must be a valid phone number format.",
-  "verificationCodeLabel": "Verification Code"
+  "verificationCodeLabel": "Verification Code",
+  "titleSessionClient": "Client",
+  "titleSessionSupplier": "Supplier",
+  "workerAgendaTitle": "Worker's schedule",
+  "workerAgendaInProgress": "In service now",
+  "workerAgendaFree": "Available, no service in progress",
+  "workerAgendaUpcoming": "Upcoming appointments",
+  "workerAgendaEmpty": "No pending appointments",
+  "workerAgendaPending": "Awaiting confirmation",
+  "workerAgendaConfirmed": "Confirmed",
+  "workerAgendaError": "Could not load the schedule",
+  "workerAgendaToday": "Today"
 }

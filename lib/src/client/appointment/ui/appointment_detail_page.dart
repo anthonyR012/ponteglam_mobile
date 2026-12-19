@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:ponte_glam/config/constant/assets_constant.dart';
 import 'package:ponte_glam/config/theme/theme.dart';
 import 'package:ponte_glam/core/utils/currency_utils.dart';
+import 'package:ponte_glam/core/utils/date_utils.dart';
 import 'package:ponte_glam/di/shared_imports.dart';
 import 'package:ponte_glam/shared/widgets/circle_image_profile_widget.dart';
 import 'package:ponte_glam/shared/widgets/modern_form_elements.dart';
@@ -153,7 +154,10 @@ class _AppointmentDetailPageState extends State<AppointmentDetailPage> {
             title: 'Servicios',
             child: Column(
               children: appointment.appointmentServices
-                  .map((s) => _ServiceRow(service: s))
+                  .map((s) => _ServiceRow(
+                        service: s,
+                        showArrivalReminder: _isUpcoming(appointment, s),
+                      ))
                   .toList(),
             ),
           ),
@@ -240,6 +244,13 @@ class _AppointmentDetailPageState extends State<AppointmentDetailPage> {
 }
 
 // ─────────────────────────── Subwidgets ───────────────────────────
+
+bool _isUpcoming(AppointmentModel appointment, AppointmentServiceModel service) {
+  final start = service.startTime;
+  final isOpen =
+      appointment.status == 'pending' || appointment.status == 'active';
+  return isOpen && start != null && start.isAfter(AppDateUtils.now());
+}
 
 class _StatusBanner extends StatelessWidget {
   const _StatusBanner({required this.appointment});
@@ -333,18 +344,24 @@ class _SectionCard extends StatelessWidget {
 }
 
 class _ServiceRow extends StatelessWidget {
-  const _ServiceRow({required this.service});
+  const _ServiceRow({required this.service, this.showArrivalReminder = false});
   final AppointmentServiceModel service;
+  final bool showArrivalReminder;
 
   @override
   Widget build(BuildContext context) {
-    final String timeText = service.startTime != null && service.endTime != null
-        ? '${_fmt(service.startTime!)} – ${_fmt(service.endTime!)}'
-        : 'Hora por definir';
+    const base = TextStyle(color: grayTextColorTheme, fontSize: 13, height: 1.4);
+    const highlight = TextStyle(
+        color: primaryColorTheme,
+        fontSize: 13,
+        height: 1.4,
+        fontWeight: FontWeight.bold);
+    final start = service.startTime;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CircleImageProfile(
             size: 40,
@@ -366,16 +383,52 @@ class _ServiceRow extends StatelessWidget {
                 Text(service.serviceName,
                     style: const TextStyle(
                         fontWeight: FontWeight.w600, fontSize: 14)),
-                if (service.workerName != null)
-                  Text(service.workerName!,
-                      style: const TextStyle(
-                          color: grayTextColorTheme, fontSize: 12)),
-                Text(timeText,
-                    style: const TextStyle(
-                        color: grayTextColorTheme, fontSize: 12)),
+                if (service.workerName != null &&
+                    service.workerName!.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Text.rich(TextSpan(style: base, children: [
+                    const TextSpan(text: 'Trabajador: '),
+                    TextSpan(text: service.workerName, style: highlight),
+                  ])),
+                ],
+                const SizedBox(height: 4),
+                if (start != null)
+                  Text.rich(TextSpan(style: base, children: [
+                    const TextSpan(text: 'Servicio para el '),
+                    TextSpan(
+                        text: AppDateUtils.formatLongDate(start),
+                        style: highlight),
+                    const TextSpan(text: ' a las '),
+                    TextSpan(
+                        text: AppDateUtils.formatTime12(start),
+                        style: highlight),
+                  ]))
+                else
+                  const Text('Hora por definir', style: base),
+                if (showArrivalReminder) ...[
+                  const SizedBox(height: 6),
+                  const Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.info_outline,
+                          size: 15, color: secondaryColorTheme),
+                      SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          'Recuerda llegar 5 minutos antes.',
+                          style: TextStyle(
+                              color: secondaryColorTheme,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),
+          const SizedBox(width: 8),
           Text(CurrencyUtils.formatCOP(service.servicePrice),
               style: const TextStyle(
                   color: primaryColorTheme,
@@ -385,9 +438,6 @@ class _ServiceRow extends StatelessWidget {
       ),
     );
   }
-
-  String _fmt(DateTime dt) =>
-      '${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}';
 }
 
 class _InfoRow extends StatelessWidget {

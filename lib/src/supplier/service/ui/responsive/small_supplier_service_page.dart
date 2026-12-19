@@ -1,3 +1,4 @@
+import 'package:ponte_glam/core/utils/date_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:ponte_glam/config/theme/theme.dart';
@@ -76,9 +77,7 @@ class _SmallSupplierServicePageState extends State<SmallSupplierServicePage>
             if (state.status == ConfirmCashStatus.success) {
               PonteSnackBar.show(
                 context,
-                message: state.cashOnlyRegistered
-                    ? "Pago en efectivo registrado."
-                    : "Cita confirmada. Ahora está activa.",
+                message: "Cita confirmada. Ahora está activa.",
                 type: TypeAlert.success,
               );
               context.read<ConfirmCashPaymentCubit>().reset();
@@ -598,7 +597,6 @@ class _AppointmentCard extends StatelessWidget {
 
     final isCashPending =
         appointment.paymentMethod == 'cash' && appointment.status == 'pending';
-    final showCashAction = isCashPending || appointment.canConfirmCash;
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -622,10 +620,14 @@ class _AppointmentCard extends StatelessWidget {
               AddonDetailSection(addons: appointment.addons),
             ],
             if (appointmentService?.startTime != null) ...[
-              const SizedBox(height: 6),
-              _buildTimeRow(appointmentService!.startTime!),
+              const SizedBox(height: 8),
+              _buildSummary(appointmentService!),
             ],
-            if (showCashAction) ...[
+            if (appointment.clientName?.isNotEmpty ?? false) ...[
+              const SizedBox(height: 6),
+              _buildClientRow(appointment.clientName!),
+            ],
+            if (isCashPending) ...[
               const SizedBox(height: 12),
               _buildConfirmButton(),
             ],
@@ -679,17 +681,65 @@ class _AppointmentCard extends StatelessWidget {
     );
   }
 
-  Widget _buildTimeRow(DateTime startTime) {
+  Widget _buildSummary(AppointmentServiceModel appointmentService) {
+    const base = TextStyle(
+      fontFamily: fontFamilyHind,
+      color: blackColorTheme,
+      fontSize: 14,
+      height: 1.4,
+    );
+    const highlight = TextStyle(
+      fontFamily: fontFamilyHind,
+      color: primaryColorTheme,
+      fontSize: 14,
+      height: 1.4,
+      fontWeight: FontWeight.bold,
+    );
+    final start = appointmentService.startTime!;
+    final workerName = appointmentService.workerName;
+
+    return Text.rich(
+      TextSpan(
+        style: base,
+        children: [
+          const TextSpan(text: 'Reserva para el '),
+          TextSpan(
+              text: AppDateUtils.formatLongDate(start), style: highlight),
+          const TextSpan(text: ' a las '),
+          TextSpan(text: AppDateUtils.formatTime12(start), style: highlight),
+          if (workerName != null && workerName.isNotEmpty) ...[
+            const TextSpan(text: ' con '),
+            TextSpan(text: workerName, style: highlight),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildClientRow(String clientName) {
     return Row(
       children: [
-        const Icon(Icons.access_time, size: 14, color: grayTextColorTheme),
-        const SizedBox(width: 4),
-        Text(
-          _formatDateTime(startTime),
-          style: const TextStyle(
-            fontFamily: fontFamilyHind,
-            color: grayTextColorTheme,
-            fontSize: 13,
+        const Icon(Icons.person_outline, size: 16, color: grayTextColorTheme),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text.rich(
+            TextSpan(
+              style: const TextStyle(
+                fontFamily: fontFamilyHind,
+                color: grayTextColorTheme,
+                fontSize: 13,
+              ),
+              children: [
+                const TextSpan(text: 'Cliente: '),
+                TextSpan(
+                  text: clientName,
+                  style: const TextStyle(
+                    color: blackColorTheme,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ],
@@ -709,11 +759,7 @@ class _AppointmentCard extends StatelessWidget {
               )
             : const Icon(Icons.check_circle_outline, color: Colors.white),
         label: Text(
-          isConfirming
-              ? "Procesando..."
-              : (appointment.status == 'pending'
-                  ? "Confirmar cita"
-                  : "Confirmar pago recibido"),
+          isConfirming ? "Procesando..." : "Confirmar cita",
           style: const TextStyle(
               color: Colors.white,
               fontFamily: fontFamilyMontserrat,
@@ -805,11 +851,6 @@ class _AppointmentCard extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  String _formatDateTime(DateTime dt) {
-    final local = dt.toLocal();
-    return "${local.day}/${local.month}/${local.year} ${local.hour.toString().padLeft(2, '0')}:${local.minute.toString().padLeft(2, '0')}";
   }
 }
 

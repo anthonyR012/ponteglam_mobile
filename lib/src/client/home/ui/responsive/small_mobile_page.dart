@@ -1,6 +1,5 @@
 import 'package:fancy_drawer/fancy_drawer.dart';
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:ponte_glam/config/constant/assets_constant.dart';
 import 'package:ponte_glam/config/theme/theme.dart';
 import 'package:ponte_glam/config/utils/navigation_util.dart';
@@ -127,16 +126,6 @@ class _SmallMobileHomePageState extends State<SmallMobileHomePage> {
               description: appLocalization.titleCalendar,
               icon: iconCalendar,
               goto: AppointmentHistory.routeName,
-            ),
-            ButtonNavModel(
-              description: "Ayuda / PQRS",
-              iconData: Icons.help_outline_rounded,
-              onTapButton: () async {
-                final url = Uri.parse(getIt<EndPoints>().createPQRSUrl);
-                if (await canLaunchUrl(url)) {
-                  await launchUrl(url, mode: LaunchMode.externalApplication);
-                }
-              },
             ),
             ButtonNavModel(isLine: true),
           ],

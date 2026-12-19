@@ -38,6 +38,7 @@ class _WorkerManagementPageState extends State<WorkerManagementPage> {
       appBar: AppBar(
         elevation: 0,
         centerTitle: true,
+        backgroundColor: supplierColorTheme,
         leading: widget.controllerMenu != null
             ? IconButton(
                 icon: const Icon(Icons.menu_rounded, color: whiteColorTheme),
@@ -46,7 +47,10 @@ class _WorkerManagementPageState extends State<WorkerManagementPage> {
             : null,
         title: const Text(
           'Gestión de Staff',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: whiteColorTheme,
+          ),
         ),
         actions: [
           Container(
