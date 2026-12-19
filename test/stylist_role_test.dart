@@ -69,8 +69,6 @@ void main() {
         'status': 'pending',
         'status_description': 'Pendiente por confirmar',
         'payment_method': 'cash',
-        'cash_payment_registered': false,
-        'can_confirm_cash': true,
         'can_cancel': true,
         'client_name': 'Ana',
         'addons': [],
@@ -83,7 +81,6 @@ void main() {
 
       expect(appointment.appointmentId, 5);
       expect(appointment.isCash, isTrue);
-      expect(appointment.canConfirmCash, isTrue);
       expect(appointment.startTime, isNotNull);
       expect(appointment.homeAddress, isNull);
     });

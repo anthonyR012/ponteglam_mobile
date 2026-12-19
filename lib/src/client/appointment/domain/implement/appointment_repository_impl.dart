@@ -117,22 +117,6 @@ class AppointmentRepositoryImpl extends AppointmentRepository {
   }
 
   @override
-  Future<Either<Failure, AppointmentModel>> confirmCashAppointment({
-    required String authToken,
-    required int appointmentId,
-  }) async {
-    try {
-      final result = await _datasource.confirmCashAppointment(
-          authToken: authToken, appointmentId: appointmentId);
-      return Right(result);
-    } on Failure catch (e) {
-      return Left(e);
-    } catch (e) {
-      return Left(ServerFailure(e.toString()));
-    }
-  }
-
-  @override
   Future<Either<Failure, void>> rateAppointment({
     required String authToken,
     required int appointmentId,

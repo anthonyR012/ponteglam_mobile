@@ -9,7 +9,6 @@ import 'package:ponte_glam/shared/model/service_model.dart';
 import 'package:ponte_glam/shared/widgets/modern_form_elements.dart';
 import 'package:ponte_glam/shared/widgets/rating_bar_widget.dart';
 import 'package:ponte_glam/src/supplier/service/ui/cubit/supplier_service_appointments_cubit.dart';
-import 'package:ponte_glam/src/supplier/service/ui/cubit/confirm_cash_payment_cubit.dart';
 import 'package:ponte_glam/src/supplier/service/ui/create_service_page.dart';
 import 'package:ponte_glam/di/shared_imports.dart';
 import 'package:ponte_glam/shared/widgets/ponte_alert_dialog.dart';
@@ -72,33 +71,6 @@ class _SmallSupplierServicePageState extends State<SmallSupplierServicePage>
   Widget build(BuildContext context) {
     return MultiBlocListener(
       listeners: [
-        BlocListener<ConfirmCashPaymentCubit, ConfirmCashPaymentState>(
-          listener: (context, state) {
-            if (state.status == ConfirmCashStatus.success) {
-              PonteSnackBar.show(
-                context,
-                message: "Cita confirmada. Ahora está activa.",
-                type: TypeAlert.success,
-              );
-              context.read<ConfirmCashPaymentCubit>().reset();
-              context.read<SupplierServiceAppointmentsCubit>().loadAppointments(
-                    serviceId: widget.service.id,
-                    status: context
-                        .read<SupplierServiceAppointmentsCubit>()
-                        .state
-                        .activeStatus,
-                  );
-            }
-            if (state.status == ConfirmCashStatus.failure) {
-              PonteSnackBar.show(
-                context,
-                message: "Error: ${state.errorMessage}",
-                type: TypeAlert.error,
-              );
-              context.read<ConfirmCashPaymentCubit>().reset();
-            }
-          },
-        ),
         BlocListener<ServiceCreationCubit, ServiceCreationState>(
           listener: (context, state) {
             if (state is ServiceDeletionSuccess) {
@@ -409,24 +381,14 @@ class _SmallSupplierServicePageState extends State<SmallSupplierServicePage>
                   )
                 else
                   Expanded(
-                    child: BlocBuilder<ConfirmCashPaymentCubit,
-                        ConfirmCashPaymentState>(
-                      builder: (context, confirmState) {
-                        return BlocBuilder<AppointmentCubit, AppointmentState>(
-                          builder: (context, actionState) {
-                            return _AppointmentsList(
-                              appointments: state.appointments,
-                              confirmState: confirmState,
-                              actionState: actionState,
-                              onConfirm: (id) => context
-                                  .read<ConfirmCashPaymentCubit>()
-                                  .confirm(id),
-                              onCancel: (appt) =>
-                                  _showCancelDialog(context, appt),
-                              onReschedule: (appt) =>
-                                  _openReschedule(context, appt),
-                            );
-                          },
+                    child: BlocBuilder<AppointmentCubit, AppointmentState>(
+                      builder: (context, actionState) {
+                        return _AppointmentsList(
+                          appointments: state.appointments,
+                          actionState: actionState,
+                          onCancel: (appt) => _showCancelDialog(context, appt),
+                          onReschedule: (appt) =>
+                              _openReschedule(context, appt),
                         );
                       },
                     ),
@@ -536,17 +498,13 @@ class _SmallSupplierServicePageState extends State<SmallSupplierServicePage>
 
 class _AppointmentsList extends StatelessWidget {
   final List<AppointmentModel> appointments;
-  final ConfirmCashPaymentState confirmState;
   final AppointmentState actionState;
-  final Function(int) onConfirm;
   final Function(AppointmentModel) onCancel;
   final Function(AppointmentModel) onReschedule;
 
   const _AppointmentsList({
     required this.appointments,
-    required this.confirmState,
     required this.actionState,
-    required this.onConfirm,
     required this.onCancel,
     required this.onReschedule,
   });
@@ -555,8 +513,6 @@ class _AppointmentsList extends StatelessWidget {
   Widget build(BuildContext context) {
     final isActionLoading =
         actionState.actionStatus == AppointmentActionStatus.loading;
-    final isConfirming =
-        confirmState.status == ConfirmCashStatus.loading || isActionLoading;
 
     return ListView.builder(
       padding: const EdgeInsets.all(16),
@@ -564,8 +520,7 @@ class _AppointmentsList extends StatelessWidget {
       itemBuilder: (context, index) {
         return _AppointmentCard(
           appointment: appointments[index],
-          isConfirming: isConfirming,
-          onConfirm: () => onConfirm(appointments[index].id),
+          isActionLoading: isActionLoading,
           onCancel: () => onCancel(appointments[index]),
           onReschedule: () => onReschedule(appointments[index]),
         );
@@ -576,15 +531,13 @@ class _AppointmentsList extends StatelessWidget {
 
 class _AppointmentCard extends StatelessWidget {
   final AppointmentModel appointment;
-  final bool isConfirming;
-  final VoidCallback onConfirm;
+  final bool isActionLoading;
   final VoidCallback onCancel;
   final VoidCallback onReschedule;
 
   const _AppointmentCard({
     required this.appointment,
-    required this.isConfirming,
-    required this.onConfirm,
+    required this.isActionLoading,
     required this.onCancel,
     required this.onReschedule,
   });
@@ -595,17 +548,11 @@ class _AppointmentCard extends StatelessWidget {
         ? appointment.appointmentServices.first
         : null;
 
-    final isCashPending =
-        appointment.paymentMethod == 'cash' && appointment.status == 'pending';
-
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       elevation: 2,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(rounded10),
-        side: isCashPending
-            ? const BorderSide(color: Colors.orange, width: 1.5)
-            : BorderSide.none,
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -626,10 +573,6 @@ class _AppointmentCard extends StatelessWidget {
             if (appointment.clientName?.isNotEmpty ?? false) ...[
               const SizedBox(height: 6),
               _buildClientRow(appointment.clientName!),
-            ],
-            if (isCashPending) ...[
-              const SizedBox(height: 12),
-              _buildConfirmButton(),
             ],
             if (appointment.canCancel ||
                 appointment.status == 'active' ||
@@ -746,35 +689,6 @@ class _AppointmentCard extends StatelessWidget {
     );
   }
 
-  Widget _buildConfirmButton() {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton.icon(
-        icon: isConfirming
-            ? const SizedBox(
-                width: 16,
-                height: 16,
-                child: CircularProgressIndicator(
-                    color: Colors.white, strokeWidth: 2),
-              )
-            : const Icon(Icons.check_circle_outline, color: Colors.white),
-        label: Text(
-          isConfirming ? "Procesando..." : "Confirmar cita",
-          style: const TextStyle(
-              color: Colors.white,
-              fontFamily: fontFamilyMontserrat,
-              fontWeight: FontWeight.bold),
-        ),
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.green.shade600,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          padding: const EdgeInsets.symmetric(vertical: 12),
-        ),
-        onPressed: isConfirming ? null : onConfirm,
-      ),
-    );
-  }
-
   Widget _buildActionsRow() {
     final bool canReschedule =
         appointment.status == 'active' || appointment.status == 'pending';
@@ -803,7 +717,7 @@ class _AppointmentCard extends StatelessWidget {
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8)),
               ),
-              onPressed: isConfirming || !appointment.canReschedule
+              onPressed: isActionLoading || !appointment.canReschedule
                   ? null
                   : onReschedule,
             ),
@@ -822,7 +736,7 @@ class _AppointmentCard extends StatelessWidget {
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8)),
               ),
-              onPressed: isConfirming ? null : onCancel,
+              onPressed: isActionLoading ? null : onCancel,
             ),
           ),
       ],

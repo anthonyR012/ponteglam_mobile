@@ -27,7 +27,6 @@ import 'package:ponte_glam/src/client/appointment/data/implement/appointment_api
 import 'package:ponte_glam/src/client/appointment/domain/implement/appointment_repository_impl.dart';
 import 'package:ponte_glam/src/client/appointment/domain/repository/appointment_repository.dart';
 import 'package:ponte_glam/src/client/appointment/domain/use_case/do_cancel_appointment.dart';
-import 'package:ponte_glam/src/client/appointment/domain/use_case/do_confirm_cash_appointment.dart';
 import 'package:ponte_glam/src/client/appointment/domain/use_case/do_get_appointment_detail.dart';
 import 'package:ponte_glam/src/client/appointment/domain/use_case/do_list_appointments.dart';
 import 'package:ponte_glam/src/client/appointment/domain/use_case/do_list_reschedule_slots.dart';
@@ -36,7 +35,6 @@ import 'package:ponte_glam/src/client/appointment/domain/use_case/do_rate_servic
 import 'package:ponte_glam/src/client/appointment/domain/use_case/do_list_supplier_appointments.dart';
 import 'package:ponte_glam/src/client/appointment/ui/cubit/appointment_cubit.dart';
 import 'package:ponte_glam/src/client/appointment/ui/cubit/reschedule_cubit.dart';
-import 'package:ponte_glam/src/supplier/service/ui/cubit/confirm_cash_payment_cubit.dart';
 import 'package:ponte_glam/src/supplier/service/ui/cubit/supplier_service_appointments_cubit.dart';
 import 'package:ponte_glam/src/client/book/data/datasource/booking_datasource.dart';
 import 'package:ponte_glam/src/client/book/data/implement/booking_api_datasource.dart';
@@ -342,8 +340,6 @@ void injectAppointmentDatasource() {
       () => DoRescheduleAppointment(repository: getIt()));
   _registerOrUnregister<DoListRescheduleSlots>(
       () => DoListRescheduleSlots(repository: getIt()));
-  _registerOrUnregister<DoConfirmCashAppointment>(
-      () => DoConfirmCashAppointment(repository: getIt()));
   _registerOrUnregister<DoRateService>(
       () => DoRateService(repository: getIt()));
   _registerOrUnregister<AppointmentCubit>(
@@ -367,9 +363,6 @@ void injectAppointmentDatasource() {
             doListSupplierAppointments: getIt(),
             storage: getIt(),
           ),
-      isFactory: true);
-  _registerOrUnregister<ConfirmCashPaymentCubit>(
-      () => ConfirmCashPaymentCubit(doConfirmCashAppointment: getIt()),
       isFactory: true);
 }
 
@@ -649,7 +642,6 @@ void injectWorkerAppointmentDatasource() {
       () => MyAppointmentsCubit(
             doListMyAppointments: getIt(),
             doCancelAppointment: getIt(),
-            doConfirmCashAppointment: getIt(),
           ),
       isFactory: true);
 }

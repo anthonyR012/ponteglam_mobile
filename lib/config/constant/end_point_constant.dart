@@ -143,9 +143,6 @@ class EndPoints {
       "$baseUrl/services/api/reschedule-appointment/";
   String get listRescheduleSlotsUrl =>
       "$baseUrl/services/api/list-reschedule-slots/";
-  String get confirmCashAppointmentUrl =>
-      "$baseUrl/services/api/confirm-cash-appointment/";
-
   // Notifications
   String get listNotificationsUrl =>
       "$baseUrl/notifications/api/list-user-notifications/";

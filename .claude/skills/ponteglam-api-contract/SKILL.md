@@ -56,11 +56,12 @@ en `keyMode` (`client|owner|worker`) con `keyPlace` (sede del dueño) o `keyWork
   Solo citas con `worker.user == request.user`; sin perfil de trabajador responde `200` con `[]`.
   `upcoming`: pending/active que no han terminado, la más próxima primero. `past`: completed/cancelled, la más reciente
   primero, máximo 100. Campos: `id`, `appointment_id`, `service_id`, `service_name`, `start_time`, `end_time`, `status`,
-  `status_description`, `payment_method`, `cash_payment_registered`, `can_confirm_cash`, `can_cancel`, `client_name`,
+  `status_description`, `payment_method`, `can_cancel`, `client_name`,
   `addons`, `is_home_service`, `home_address`, `cancelled_by`, `cancelled_by_name`, `cancellation_reason`.
   `status` inválido o `headquarter_id` no numérico → `400`.
 - El estilista actúa sobre sus citas con `PATCH /services/api/supplier-cancel-appointment/{appointment_id}/` (motivo
-  obligatorio) y `PATCH /services/api/confirm-cash-appointment/{appointment_id}/`. Reagendar sigue siendo solo del dueño.
+  obligatorio). Reagendar sigue siendo solo del dueño. No existe confirmación manual del pago ni de la cita en efectivo:
+  toda cita `pending` pasa a `active` con `auto_confirm_appointment`.
 - Invitaciones: `GET /workers/api/my-invitations/` → `{"success": [...]}`;
   `POST /workers/api/my-invitations/{id}/respond/` con `{"response": "accept"|"reject"}` → `{"message": ...}`
   (no usa el sobre `success`); `404` si no existe, ya fue respondida o no es del usuario; `400` si `response` es inválido.

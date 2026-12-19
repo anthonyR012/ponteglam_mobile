@@ -36,11 +36,6 @@ abstract class AppointmentDatasource {
     required String newStartTime,
   });
 
-  Future<AppointmentModel> confirmCashAppointment({
-    required String authToken,
-    required int appointmentId,
-  });
-
   Future<void> rateAppointment({
     required String authToken,
     required int appointmentId,

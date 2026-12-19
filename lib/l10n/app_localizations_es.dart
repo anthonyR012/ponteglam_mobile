@@ -722,7 +722,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get workerAgendaToday => 'Hoy';
 
   @override
-  String get titleSessionWorker => 'Estilista';
+  String get titleSessionWorker => 'Trabajador';
 
   @override
   String get stylistHomeTitle => 'Mis reservas';
@@ -747,26 +747,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stylistPaymentCard => 'Tarjeta';
-
-  @override
-  String get stylistCashRegistered => 'Pago en efectivo registrado';
-
-  @override
-  String get stylistCashPending => 'Pago en efectivo pendiente';
-
-  @override
-  String get stylistConfirmPayment => 'Confirmar pago recibido';
-
-  @override
-  String get stylistConfirmPaymentMessage =>
-      '¿Confirmas que recibiste el pago en efectivo de esta reserva?';
-
-  @override
-  String get stylistConfirmPaymentAction => 'Sí, confirmar';
-
-  @override
-  String get stylistPaymentConfirmed =>
-      'Pago registrado. La reserva quedó confirmada.';
 
   @override
   String get stylistCancelBooking => 'Cancelar reserva';

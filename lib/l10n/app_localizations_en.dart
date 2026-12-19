@@ -719,7 +719,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get workerAgendaToday => 'Today';
 
   @override
-  String get titleSessionWorker => 'Stylist';
+  String get titleSessionWorker => 'Worker';
 
   @override
   String get stylistHomeTitle => 'My bookings';
@@ -744,26 +744,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stylistPaymentCard => 'Card';
-
-  @override
-  String get stylistCashRegistered => 'Cash payment registered';
-
-  @override
-  String get stylistCashPending => 'Cash payment pending';
-
-  @override
-  String get stylistConfirmPayment => 'Confirm payment received';
-
-  @override
-  String get stylistConfirmPaymentMessage =>
-      'Do you confirm you received the cash payment for this booking?';
-
-  @override
-  String get stylistConfirmPaymentAction => 'Yes, confirm';
-
-  @override
-  String get stylistPaymentConfirmed =>
-      'Payment registered. The booking is confirmed.';
 
   @override
   String get stylistCancelBooking => 'Cancel booking';

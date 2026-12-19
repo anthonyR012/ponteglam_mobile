@@ -1421,7 +1421,7 @@ abstract class AppLocalizations {
   /// No description provided for @titleSessionWorker.
   ///
   /// In en, this message translates to:
-  /// **'Stylist'**
+  /// **'Worker'**
   String get titleSessionWorker;
 
   /// No description provided for @stylistHomeTitle.
@@ -1471,42 +1471,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Card'**
   String get stylistPaymentCard;
-
-  /// No description provided for @stylistCashRegistered.
-  ///
-  /// In en, this message translates to:
-  /// **'Cash payment registered'**
-  String get stylistCashRegistered;
-
-  /// No description provided for @stylistCashPending.
-  ///
-  /// In en, this message translates to:
-  /// **'Cash payment pending'**
-  String get stylistCashPending;
-
-  /// No description provided for @stylistConfirmPayment.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm payment received'**
-  String get stylistConfirmPayment;
-
-  /// No description provided for @stylistConfirmPaymentMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Do you confirm you received the cash payment for this booking?'**
-  String get stylistConfirmPaymentMessage;
-
-  /// No description provided for @stylistConfirmPaymentAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Yes, confirm'**
-  String get stylistConfirmPaymentAction;
-
-  /// No description provided for @stylistPaymentConfirmed.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment registered. The booking is confirmed.'**
-  String get stylistPaymentConfirmed;
 
   /// No description provided for @stylistCancelBooking.
   ///

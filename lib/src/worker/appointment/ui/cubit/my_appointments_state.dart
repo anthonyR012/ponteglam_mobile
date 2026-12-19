@@ -5,7 +5,7 @@ enum MyAppointmentsStatus { initial, loading, success, failure }
 
 enum MyAppointmentsActionStatus { idle, loading, success, failure }
 
-enum MyAppointmentsAction { none, cancelled, cashConfirmed }
+enum MyAppointmentsAction { none, cancelled }
 
 class MyAppointmentsState extends Equatable {
   const MyAppointmentsState({

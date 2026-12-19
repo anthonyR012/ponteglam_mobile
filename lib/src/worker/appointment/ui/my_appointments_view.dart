@@ -35,8 +35,6 @@ class MyAppointmentsView extends StatelessWidget {
       onAction: (action, reason) => switch (action) {
         MyAppointmentSheetResult.cancel =>
           cubit.cancel(appointment.appointmentId, reason ?? ''),
-        MyAppointmentSheetResult.confirmCash =>
-          cubit.confirmCash(appointment.appointmentId),
       },
     );
   }

@@ -19,8 +19,6 @@ class MyAppointmentModel extends Equatable {
     this.startTime,
     this.endTime,
     this.statusDescription,
-    this.cashPaymentRegistered = false,
-    this.canConfirmCash = false,
     this.canCancel = false,
     this.clientName,
     this.addons = const [],
@@ -39,8 +37,6 @@ class MyAppointmentModel extends Equatable {
   final String status;
   final String? statusDescription;
   final String paymentMethod;
-  final bool cashPaymentRegistered;
-  final bool canConfirmCash;
   final bool canCancel;
   final String? clientName;
   final List<AppointmentAddonModel> addons;
@@ -67,8 +63,6 @@ class MyAppointmentModel extends Equatable {
         status: json['status'] ?? '',
         statusDescription: json['status_description'],
         paymentMethod: json['payment_method'] ?? 'card',
-        cashPaymentRegistered: json['cash_payment_registered'] ?? false,
-        canConfirmCash: json['can_confirm_cash'] ?? false,
         canCancel: json['can_cancel'] ?? false,
         clientName: json['client_name'],
         addons: (json['addons'] as List<dynamic>?)
@@ -95,8 +89,6 @@ class MyAppointmentModel extends Equatable {
         status,
         statusDescription,
         paymentMethod,
-        cashPaymentRegistered,
-        canConfirmCash,
         canCancel,
         clientName,
         addons,

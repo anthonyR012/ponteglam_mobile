@@ -231,40 +231,6 @@ class AppointmentApiDatasourceImplement extends AppointmentApiDatasource {
   }
 
   @override
-  Future<AppointmentModel> confirmCashAppointment({
-    required String authToken,
-    required int appointmentId,
-  }) async {
-    throwIfError(
-        _network.status == ConnectivityResult.none, _failureManage.connectivity);
-
-    final String url =
-        '${_endPoints.confirmCashAppointmentUrl}$appointmentId/';
-
-    final Response response = await _dio
-        .patch(url, options: _authOptions(authToken), data: {})
-        .timeout(const Duration(seconds: timeOutApi));
-
-    if (response.data is Map<String, dynamic>) {
-      if (response.data.containsKey(keyErr)) {
-        throwClientResponse(response.statusCode, response.data[keyErr]);
-      } else if (response.data.containsKey('error') &&
-          response.statusCode != HTTP_200_OK) {
-        throwServerResponse(response.statusCode, response.data['error']);
-      }
-    }
-
-    throwIfError(response.statusCode != HTTP_200_OK,
-        _failureManage.server("Error confirming cash appointment"));
-
-    final data = response.data;
-    final appointmentJson =
-        data is Map && data.containsKey('success') ? data['success'] : data;
-
-    return AppointmentModel.fromJson(appointmentJson);
-  }
-
-  @override
   Future<void> rateAppointment({
     required String authToken,
     required int appointmentId,

@@ -20,16 +20,12 @@ class MyAppointmentCard extends StatelessWidget {
     final AppLocalizations l10n = getIt<AppLocalizations>();
     final start = appointment.startTime;
     final end = appointment.endTime;
-    final bool needsCash = appointment.canConfirmCash;
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       elevation: 2,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(rounded10),
-        side: needsCash
-            ? const BorderSide(color: inProgressColorTheme, width: 1.5)
-            : BorderSide.none,
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(rounded10),
@@ -60,25 +56,7 @@ class MyAppointmentCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 8),
-              Row(
-                children: [
-                  AppointmentStatusChip(appointment: appointment),
-                  if (needsCash) ...[
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        l10n.stylistCashPending,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontFamily: fontFamilyHind,
-                          fontSize: 12,
-                          color: grayTextColorTheme,
-                        ),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
+              AppointmentStatusChip(appointment: appointment),
               if (start != null) ...[
                 const SizedBox(height: 10),
                 _InfoRow(

@@ -81,9 +81,7 @@ class _HomePageWorkerState extends State<HomePageWorker>
     if (state.actionStatus == MyAppointmentsActionStatus.success) {
       PonteSnackBar.show(
         context,
-        message: state.lastAction == MyAppointmentsAction.cancelled
-            ? l10n.stylistBookingCancelled
-            : l10n.stylistPaymentConfirmed,
+        message: l10n.stylistBookingCancelled,
         type: TypeAlert.success,
       );
     } else if (state.actionStatus == MyAppointmentsActionStatus.failure) {

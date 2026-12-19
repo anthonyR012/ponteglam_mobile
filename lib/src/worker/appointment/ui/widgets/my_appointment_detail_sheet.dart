@@ -7,11 +7,10 @@ import 'package:ponte_glam/di/get_it_instance.dart';
 import 'package:ponte_glam/l10n/app_localizations.dart';
 import 'package:ponte_glam/shared/widgets/addon_detail_section.dart';
 import 'package:ponte_glam/shared/widgets/cancel_reason_dialog.dart';
-import 'package:ponte_glam/shared/widgets/ponte_alert_dialog.dart';
 import 'package:ponte_glam/src/worker/appointment/data/model/my_appointment_model.dart';
 import 'package:ponte_glam/src/worker/appointment/ui/widgets/appointment_badges.dart';
 
-enum MyAppointmentSheetResult { cancel, confirmCash }
+enum MyAppointmentSheetResult { cancel }
 
 typedef MyAppointmentSheetAction = void Function(
     MyAppointmentSheetResult action, String? reason);
@@ -48,19 +47,6 @@ class _MyAppointmentDetail extends StatelessWidget {
     if (reason == null || !context.mounted) return;
     Navigator.pop(context);
     onAction(MyAppointmentSheetResult.cancel, reason);
-  }
-
-  Future<void> _confirmCash(BuildContext context) async {
-    final AppLocalizations l10n = getIt<AppLocalizations>();
-    final bool? confirmed = await PonteAlertDialog.show(
-      context,
-      title: l10n.stylistConfirmPayment,
-      message: l10n.stylistConfirmPaymentMessage,
-      confirmText: l10n.stylistConfirmPaymentAction,
-    );
-    if (confirmed != true || !context.mounted) return;
-    Navigator.pop(context);
-    onAction(MyAppointmentSheetResult.confirmCash, null);
   }
 
   @override
@@ -112,13 +98,6 @@ class _MyAppointmentDetail extends StatelessWidget {
                 icon: Icons.person_outline,
                 text: '${l10n.stylistClientLabel}: ${appointment.clientName}',
               ),
-            if (appointment.isCash)
-              _DetailLine(
-                icon: Icons.payments_outlined,
-                text: appointment.cashPaymentRegistered
-                    ? l10n.stylistCashRegistered
-                    : l10n.stylistCashPending,
-              ),
             if (appointment.isHomeService)
               _DetailLine(
                 icon: Icons.home_outlined,
@@ -144,21 +123,6 @@ class _MyAppointmentDetail extends StatelessWidget {
                   text:
                       '${l10n.stylistCancelReasonShort}: ${appointment.cancellationReason}',
                 ),
-            ],
-            if (appointment.canConfirmCash) ...[
-              const SizedBox(height: 20),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton.icon(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: primaryColorTheme,
-                    foregroundColor: whiteColorTheme,
-                  ),
-                  icon: const Icon(Icons.check_circle_outline),
-                  label: Text(l10n.stylistConfirmPayment),
-                  onPressed: () => _confirmCash(context),
-                ),
-              ),
             ],
             if (appointment.canCancel) ...[
               const SizedBox(height: 12),

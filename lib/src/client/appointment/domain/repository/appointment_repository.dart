@@ -38,11 +38,6 @@ abstract class AppointmentRepository {
     required String newStartTime,
   });
 
-  Future<Either<Failure, AppointmentModel>> confirmCashAppointment({
-    required String authToken,
-    required int appointmentId,
-  });
-
   Future<Either<Failure, void>> rateAppointment({
     required String authToken,
     required int appointmentId,
